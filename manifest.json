@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -1198,7 +1198,10 @@
         "moviebox",
         "pelisgo",
         "rcn",
-        "sololatino"
+        "sololatino",
+        "xupalace",
+        "gnulahd",
+        "pelis182"
       ]
     },
     {
@@ -1221,7 +1224,8 @@
       "name": "C. DONGHUA",
       "providers": [
         "mundodonghua",
-        "donghualife"
+        "donghualife",
+        "tiodonghua"
       ]
     }
   ],
@@ -1290,7 +1294,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "seriesmetro",
@@ -1311,7 +1315,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "hackstore",
@@ -1374,7 +1378,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "pelisplus",
@@ -1395,7 +1399,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "tioplus",
@@ -1416,7 +1420,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "allcalidad",
@@ -1458,7 +1462,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "seriesflix",
@@ -1479,7 +1483,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "peliculasflix",
@@ -1499,7 +1503,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "vitaminagg",
@@ -1520,7 +1524,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "vimeus",
@@ -1541,7 +1545,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "homecine",
@@ -1562,7 +1566,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "allpeliculasse",
@@ -1604,7 +1608,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "gnula",
@@ -1714,7 +1718,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "frikiseries",
@@ -1738,7 +1742,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "unlimplay",
@@ -1759,7 +1763,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "animeav1",
@@ -1801,7 +1805,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "monoschinos",
@@ -1822,7 +1826,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "tioanime",
@@ -1843,7 +1847,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "henaojara",
@@ -1926,7 +1930,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "areshd",
@@ -1989,7 +1993,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "detodopeliculas",
@@ -2010,7 +2014,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "documaniatv",
@@ -2031,7 +2035,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "doramasflix",
@@ -2052,7 +2056,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "doramasyt",
@@ -2073,7 +2077,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "embed69",
@@ -2094,7 +2098,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "fuegocine",
@@ -2115,7 +2119,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "jkanime",
@@ -2178,7 +2182,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "latanime",
@@ -2266,7 +2270,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "sololatino",
@@ -2279,6 +2283,90 @@
       "file": "providers/movies-series/sololatino.js",
       "path": "/providers/movies-series/sololatino.js",
       "logo": "/assets/logos/sololatino.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "xupalace",
+      "name": "Xupalace",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "2.9.1",
+      "description": "Streams en Latino desde Xupalace (StreamWish, VOE, VidHide, Filemoon, DoodStream).",
+      "author": "Comunidad Nuvio Latam",
+      "file": "providers/movies-series/xupalace.js",
+      "path": "/providers/movies-series/xupalace.js",
+      "logo": "/assets/logos/xupalace.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "gnulahd",
+      "name": "GnulaHD",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "2.9.1",
+      "description": "Cine y series en HD desde GnulaHD. Latino, Castellano y Subtitulado.",
+      "author": "Comunidad Nuvio Latam",
+      "file": "providers/movies-series/gnulahd.js",
+      "path": "/providers/movies-series/gnulahd.js",
+      "logo": "/assets/logos/gnulahd.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "pelis182",
+      "name": "Pelis182",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.2",
+      "description": "Gran catalogo de peliculas y series en Latino desde Pelis182.",
+      "author": "Comunidad Nuvio Latam",
+      "file": "providers/movies-series/pelis182.js",
+      "path": "/providers/movies-series/pelis182.js",
+      "logo": "/assets/logos/pelis182.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "tiodonghua",
+      "name": "TioDonghua",
+      "category": "donghua",
+      "categoryLabel": "C. DONGHUA",
+      "version": "2.9.1",
+      "description": "Donghuas en HD subtitulados desde TioDonghua.",
+      "author": "Comunidad Nuvio Latam",
+      "file": "providers/donghua/tiodonghua.js",
+      "path": "/providers/donghua/tiodonghua.js",
+      "logo": "/assets/logos/tiodonghua.svg",
       "languages": [
         "es"
       ],

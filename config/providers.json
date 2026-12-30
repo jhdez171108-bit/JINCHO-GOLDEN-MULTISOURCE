@@ -63,7 +63,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "seriesmetro",
@@ -84,7 +84,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "hackstore",
@@ -147,7 +147,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "pelisplus",
@@ -168,7 +168,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "tioplus",
@@ -189,7 +189,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "allcalidad",
@@ -231,7 +231,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "seriesflix",
@@ -252,7 +252,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "peliculasflix",
@@ -272,7 +272,7 @@
       "movie"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "vitaminagg",
@@ -293,7 +293,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "vimeus",
@@ -314,7 +314,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "homecine",
@@ -335,7 +335,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "allpeliculasse",
@@ -377,7 +377,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "gnula",
@@ -487,7 +487,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "frikiseries",
@@ -511,7 +511,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "unlimplay",
@@ -532,7 +532,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "animeav1",
@@ -574,7 +574,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "monoschinos",
@@ -595,7 +595,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "tioanime",
@@ -616,7 +616,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "henaojara",
@@ -699,7 +699,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "areshd",
@@ -762,7 +762,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "detodopeliculas",
@@ -783,7 +783,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "documaniatv",
@@ -804,7 +804,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "doramasflix",
@@ -825,7 +825,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "doramasyt",
@@ -846,7 +846,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "embed69",
@@ -867,7 +867,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "fuegocine",
@@ -888,7 +888,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "jkanime",
@@ -951,7 +951,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "latanime",
@@ -1039,7 +1039,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "sololatino",
@@ -1050,6 +1050,90 @@
     "author": "Comunidad Addon Latam",
     "file": "providers/movies-series/sololatino.js",
     "logo": "assets/logos/sololatino.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": false
+  },
+  {
+    "id": "xupalace",
+    "name": "Xupalace",
+    "category": "movies-series",
+    "description": "Streams en Latino desde Xupalace (StreamWish, VOE, VidHide, Filemoon, DoodStream).",
+    "version": "2.9.1",
+    "author": "Comunidad Nuvio Latam",
+    "file": "providers/movies-series/xupalace.js",
+    "logo": "assets/logos/xupalace.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "gnulahd",
+    "name": "GnulaHD",
+    "category": "movies-series",
+    "description": "Cine y series en HD desde GnulaHD. Latino, Castellano y Subtitulado.",
+    "version": "2.9.1",
+    "author": "Comunidad Nuvio Latam",
+    "file": "providers/movies-series/gnulahd.js",
+    "logo": "assets/logos/gnulahd.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelis182",
+    "name": "Pelis182",
+    "category": "movies-series",
+    "description": "Gran catalogo de peliculas y series en Latino desde Pelis182.",
+    "version": "1.0.2",
+    "author": "Comunidad Nuvio Latam",
+    "file": "providers/movies-series/pelis182.js",
+    "logo": "assets/logos/pelis182.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "tiodonghua",
+    "name": "TioDonghua",
+    "category": "donghua",
+    "description": "Donghuas en HD subtitulados desde TioDonghua.",
+    "version": "2.9.1",
+    "author": "Comunidad Nuvio Latam",
+    "file": "providers/donghua/tiodonghua.js",
+    "logo": "assets/logos/tiodonghua.svg",
     "logoRemote": null,
     "languages": [
       "es"

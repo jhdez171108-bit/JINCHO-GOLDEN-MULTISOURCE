@@ -49,7 +49,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(manifestJson.resources.includes('catalog') && manifestJson.resources.includes('meta'), 'resources sin catalog/meta');
     assert(Array.isArray(manifestJson.catalogs) && manifestJson.catalogs.length >= 25, 'catalogs insuficientes: ' + (manifestJson.catalogs && manifestJson.catalogs.length));
     assert(Array.isArray(manifestJson.types) && manifestJson.types.includes('movie') && manifestJson.types.includes('series'), 'types');
-    assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 50, 'providers != 50: ' + (manifestJson.providers && manifestJson.providers.length));
+    assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 54, 'providers != 54: ' + (manifestJson.providers && manifestJson.providers.length));
     assert(manifestJson.catalogs.filter((c) => c.type === 'movie').length >= 10 && manifestJson.catalogs.filter((c) => c.type === 'series').length >= 10, 'catalogos por tipo insuficientes');
     assert(Array.isArray(manifestJson.categories) && manifestJson.categories.length === 3, 'categories != 3');
     return `${manifestJson.providers.length} proveedores, ${manifestJson.categories.length} categorias, v${manifestJson.version}`;
@@ -70,7 +70,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   });
 
   out('\n== 2. Carga de modulos ==');
-  await check('Modulos', 'los 50 proveedores cargan y exportan getStreams', () => {
+  await check('Modulos', 'los 54 proveedores cargan y exportan getStreams', () => {
     const list = manager.listProviders();
     const bad = [];
     for (const p of list) {
@@ -211,7 +211,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const r = await get('/manifest.json');
     assert(r.status === 200 && r.type.includes('json'), 'status/tipo');
     const j = JSON.parse(r.text);
-    assert(j.name === 'JINCHO GOLDEN MULTISOURCE' && j.providers.length === 50, 'contenido');
+    assert(j.name === 'JINCHO GOLDEN MULTISOURCE' && j.providers.length === 54, 'contenido');
     return `200, ${j.providers.length} proveedores`;
   });
 
@@ -226,21 +226,21 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   await check('HTTP', 'GET /monitor', async () => {
     const r = await get('/monitor');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.status === 'ok' && j.providers.available === 50 && j.cache, 'monitor');
+    assert(r.status === 200 && j.status === 'ok' && j.providers.available === 54 && j.cache, 'monitor');
     return 'ok, ' + j.providers.available + '/' + j.providers.total + ' proveedores, peticiones=' + j.requests.sinceInstanceStart;
   });
 
   await check('HTTP', 'GET /api/providers', async () => {
     const r = await get('/api/providers');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.providers.length === 50, 'proveedores');
+    assert(r.status === 200 && j.providers.length === 54, 'proveedores');
     return `200, ${j.providers.length} proveedores`;
   });
 
   await check('HTTP', 'GET /health', async () => {
     const r = await get('/health');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.status === 'ok' && j.available === 50, 'health');
+    assert(r.status === 200 && j.status === 'ok' && j.available === 54, 'health');
     return `ok, disponibles ${j.available}/32`;
   });
 
