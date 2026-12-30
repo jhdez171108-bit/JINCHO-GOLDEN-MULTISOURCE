@@ -1,0 +1,21 @@
+name: Monitor JINCHO GOLDEN MULTISOURCE
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check
+        run: |
+          code=$(curl -sS -m 30 -o /tmp/health.json -w "%{http_code}" https://jincho-golden-multisource.vercel.app/health || true)
+          echo "health HTTP $code"; cat /tmp/health.json || true
+          test "$code" = "200"
+      - name: Refrescar cache (catalogo + metas)
+        run: |
+          code=$(curl -sS -m 240 -o /tmp/warm.json -w "%{http_code}" "https://jincho-golden-multisource.vercel.app/monitor/warm?level=1" || true)
+          echo "warm HTTP $code"; head -c 1500 /tmp/warm.json || true
+          test "$code" = "200"

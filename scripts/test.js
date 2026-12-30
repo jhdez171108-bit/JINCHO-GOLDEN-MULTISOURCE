@@ -222,6 +222,13 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return `200, HTML ${r.text.length} bytes`;
   });
 
+  await check('HTTP', 'GET /monitor', async () => {
+    const r = await get('/monitor');
+    const j = JSON.parse(r.text);
+    assert(r.status === 200 && j.status === 'ok' && j.providers.available === 32 && j.cache, 'monitor');
+    return 'ok, ' + j.providers.available + '/' + j.providers.total + ' proveedores, peticiones=' + j.requests.sinceInstanceStart;
+  });
+
   await check('HTTP', 'GET /api/providers', async () => {
     const r = await get('/api/providers');
     const j = JSON.parse(r.text);

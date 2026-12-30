@@ -6,6 +6,7 @@ const addon = require('./addon');
 const manager = require('../core/provider-manager');
 const ui = require('./ui');
 const catalog = require('../core/catalog');
+const monitor = require('../core/monitor');
 
 const ROOT = path.join(__dirname, '..');
 const MIME = {
@@ -52,7 +53,7 @@ function extractBaseUrl(headers, fallback) {
 }
 
 // Punto de entrada unico para Node HTTP, Vercel y pruebas.
-async function handle(request) {
+async function handleInner(request) {
   const req = request || {};
   const method = (req.method || 'GET').toUpperCase();
   const baseUrl = extractBaseUrl(req.headers, req.baseUrl);
@@ -62,6 +63,16 @@ async function handle(request) {
   const url = new URL(req.url || '/', baseUrl);
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
   const query = url.searchParams;
+
+  if (pathname === '/monitor') {
+    return send(200, await monitor.status(), null, { 'Cache-Control': 'no-store' });
+  }
+
+  if (pathname === '/monitor/warm') {
+    const level = Number(query.get('level') || 1);
+    const result = await monitor.warm(level);
+    return send(result.ok ? 200 : 503, result, null, { 'Cache-Control': 'no-store' });
+  }
 
   if (pathname === '/health') {
     const providers = manager.listProviders();
@@ -169,6 +180,13 @@ function parseQueryConfig(query) {
   if (query.has('other')) cfg.other = /^(1|true|yes)$/i.test(query.get('other'));
   if (query.has('validate')) cfg.validate = /^(1|true|yes)$/i.test(query.get('validate'));
   return addon.normalizeConfig(cfg);
+}
+
+async function handle(request) {
+  const started = Date.now();
+  const result = await handleInner(request);
+  monitor.note(request && request.url, result.status, Date.now() - started);
+  return result;
 }
 
 module.exports = { handle, send, extractBaseUrl };
