@@ -15235,9 +15235,23 @@ async function getTmdbTitle(tmdbId, mediaType) {
     return null;
   }
 }
+function pandaNorm(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\(\s*\d{4}\s*\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function pandaSimilar(a, b) {
+  const na = pandaNorm(a), nb = pandaNorm(b);
+  if (!na || !nb) return false;
+  if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+  const wa = na.split(" ").filter((w) => w.length > 2);
+  const wb = nb.split(" ").filter((w) => w.length > 2);
+  if (!wa.length || !wb.length) return false;
+  let hit = 0;
+  for (const w of wa) if (wb.includes(w)) hit++;
+  return hit / Math.min(wa.length, wb.length) >= 0.6;
+}
 async function getMediaData(tmdbId, searchTitle, mediaType, season, episode) {
   try {
-    const cleanTitle = searchTitle.split(" ").slice(0, 3).join(" ");
+    const cleanTitle = searchTitle;
     console.log(`[PelisPanda] Buscando: "${cleanTitle}"`);
     const searchUrl = `${PANDADOMAIN}/wp-json/wpreact/v1/search?query=${encodeURIComponent(cleanTitle)}`;
     const searchData = await get(searchUrl, { "Referer": REFERER });
@@ -15248,7 +15262,7 @@ async function getMediaData(tmdbId, searchTitle, mediaType, season, episode) {
     const targetType = mediaType === "movie" ? "pelicula" : "serie";
     let match = searchData.results.find((r) => r.tmdb_id == tmdbId && r.type === targetType);
     if (!match)
-      match = searchData.results.find((r) => r.type === targetType);
+      match = searchData.results.find((r) => r.type === targetType && (!r.tmdb_id || String(r.tmdb_id) === String(tmdbId)) && pandaSimilar(r.title, searchTitle));
     if (!match || !match.slug) {
       console.log(`[PelisPanda] No se encontr\xF3 slug para: ${searchTitle}`);
       return { embeds: [], downloads: [], slug: null };
