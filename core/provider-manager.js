@@ -95,8 +95,8 @@ async function search(req) {
     season: r.season != null && r.season !== '' ? Number(r.season) : null,
     episode: r.episode != null && r.episode !== '' ? Number(r.episode) : null
   };
-  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 25000);
-  const concurrency = Math.max(1, Math.min(16, Number(r.concurrency || process.env.PROVIDER_CONCURRENCY || 8)));
+  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 9000);
+  const concurrency = Math.max(1, Math.min(16, Number(r.concurrency || process.env.PROVIDER_CONCURRENCY || 16)));
   const useCache = r.useCache !== false;
   const selected = selectProviders({ type, enabled: r.enabled, category: r.category, categories: r.categories });
   if (Array.isArray(r.extraProviders)) {

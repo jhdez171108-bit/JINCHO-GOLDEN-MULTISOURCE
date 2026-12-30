@@ -47,7 +47,6 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(/^\d+\.\d+\.\d+/.test(manifestJson.version), 'version no semver');
     assert(Array.isArray(manifestJson.resources) && manifestJson.resources.includes('stream'), 'resources sin stream');
     assert(Array.isArray(manifestJson.types) && manifestJson.types.includes('movie') && manifestJson.types.includes('series'), 'types');
-    assert(Array.isArray(manifestJson.idPrefixes) && manifestJson.idPrefixes.includes('tt'), 'idPrefixes');
     assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 32, 'providers != 32');
     assert(Array.isArray(manifestJson.categories) && manifestJson.categories.length === 3, 'categories != 3');
     return `${manifestJson.providers.length} proveedores, ${manifestJson.categories.length} categorias, v${manifestJson.version}`;

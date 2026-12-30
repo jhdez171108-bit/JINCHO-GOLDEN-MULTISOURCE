@@ -67,7 +67,6 @@ function buildManifest(baseUrl, cfg) {
     background: absolute(base, 'assets/logos/jincho-bg.svg'),
     types: ['movie', 'series'],
     resources: ['stream'],
-    idPrefixes: ['tt', 'tmdb:'],
     catalogs: [],
     behaviorHints: {
       configurable: true,
