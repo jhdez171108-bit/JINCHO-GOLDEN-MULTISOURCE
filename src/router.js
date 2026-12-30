@@ -5,6 +5,7 @@ const path = require('path');
 const addon = require('./addon');
 const manager = require('../core/provider-manager');
 const ui = require('./ui');
+const catalog = require('../core/catalog');
 
 const ROOT = path.join(__dirname, '..');
 const MIME = {
@@ -98,6 +99,40 @@ async function handle(request) {
     const cfg = cfgSegment ? addon.decodeConfig(cfgSegment) : addon.normalizeConfig({});
     const manifest = addon.buildManifest(baseUrl, cfg);
     return send(200, manifest, null, { 'Cache-Control': 'public, max-age=300' });
+  }
+
+  if (rest.startsWith('/catalog/')) {
+    const m = rest.match(/^\/catalog\/([^/]+)\/([^/]+?)(?:\/([^/]+))?\.json$/);
+    if (!m) return send(404, { error: 'Ruta de catalogo invalida' });
+    const type = decodeURIComponent(m[1]);
+    const catalogId = decodeURIComponent(m[2]);
+    const extra = {};
+    if (m[3]) {
+      for (const pair of m[3].split('&')) {
+        const i = pair.indexOf('=');
+        if (i > 0) extra[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+      }
+    }
+    for (const [k, v] of query.entries()) extra[k] = v;
+    try {
+      const metas = await catalog.getCatalog(type, catalogId, extra);
+      return send(200, { metas }, null, { 'Cache-Control': 'public, max-age=300' });
+    } catch (err) {
+      return send(200, { metas: [], report: { error: String(err && err.message ? err.message : err) } });
+    }
+  }
+
+  if (rest.startsWith('/meta/')) {
+    const m = rest.match(/^\/meta\/([^/]+)\/(.+?)\.json$/);
+    if (!m) return send(404, { error: 'Ruta de meta invalida' });
+    const type = decodeURIComponent(m[1]);
+    const metaId = decodeURIComponent(m[2]);
+    try {
+      const meta = await catalog.getMeta(type, metaId);
+      return send(200, { meta }, null, { 'Cache-Control': 'public, max-age=300' });
+    } catch (err) {
+      return send(200, { meta: null, report: { error: String(err && err.message ? err.message : err) } });
+    }
   }
 
   if (rest.startsWith('/stream/')) {

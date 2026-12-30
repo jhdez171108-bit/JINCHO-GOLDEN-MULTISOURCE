@@ -46,6 +46,8 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(manifestJson.name === 'JINCHO GOLDEN MULTISOURCE', 'name incorrecto');
     assert(/^\d+\.\d+\.\d+/.test(manifestJson.version), 'version no semver');
     assert(Array.isArray(manifestJson.resources) && manifestJson.resources.includes('stream'), 'resources sin stream');
+    assert(manifestJson.resources.includes('catalog') && manifestJson.resources.includes('meta'), 'resources sin catalog/meta');
+    assert(Array.isArray(manifestJson.catalogs) && manifestJson.catalogs.length === 4, 'catalogs != 4');
     assert(Array.isArray(manifestJson.types) && manifestJson.types.includes('movie') && manifestJson.types.includes('series'), 'types');
     assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 32, 'providers != 32');
     assert(Array.isArray(manifestJson.categories) && manifestJson.categories.length === 3, 'categories != 3');
@@ -264,6 +266,47 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const j = JSON.parse(r.text);
     assert(r.status === 200 && Array.isArray(j.streams), 'respuesta');
     return `${j.streams.length} streams`;
+  });
+
+  await check('HTTP', 'GET /catalog/movie/jincho_peliculas.json', async () => {
+    const r = await get('/catalog/movie/jincho_peliculas.json');
+    const j = JSON.parse(r.text);
+    assert(r.status === 200 && Array.isArray(j.metas) && j.metas.length === 20, 'metas: ' + (j.metas && j.metas.length));
+    assert(/^tmdb:\d+$/.test(j.metas[0].id) && j.metas[0].poster && j.metas[0].name, 'meta preview incompleto');
+    return j.metas.length + ' metas, primero: ' + j.metas[0].id + ' ' + j.metas[0].name;
+  });
+
+  await check('HTTP', 'GET /catalog/movie/jincho_peliculas/search=matrix.json', async () => {
+    const r = await get('/catalog/movie/jincho_peliculas/search=matrix.json');
+    const j = JSON.parse(r.text);
+    assert(j.metas.length > 0 && /matrix/i.test(j.metas[0].name), 'busqueda sin resultados');
+    return j.metas.length + ' metas, primero: ' + j.metas[0].name;
+  });
+
+  await check('HTTP', 'GET /meta/movie/tmdb:550.json', async () => {
+    const r = await get('/meta/movie/tmdb:550.json');
+    const j = JSON.parse(r.text);
+    assert(j.meta && j.meta.id === 'tmdb:550' && j.meta.name && j.meta.poster && Array.isArray(j.meta.genres), 'meta incompleto');
+    return j.meta.name + ' | generos: ' + j.meta.genres.join(', ');
+  });
+
+  await check('HTTP', 'GET /meta/series/tmdb:1396.json (videos/episodios)', async () => {
+    const r = await get('/meta/series/tmdb:1396.json');
+    const j = JSON.parse(r.text);
+    assert(j.meta && Array.isArray(j.meta.videos) && j.meta.videos.length > 10, 'sin videos');
+    assert(j.meta.videos[0].id === 'tmdb:1396:1:1', 'id de episodio: ' + j.meta.videos[0].id);
+    return j.meta.videos.length + ' episodios, primero: ' + j.meta.videos[0].id;
+  });
+
+  await check('HTTP', 'GET /stream/movie/tmdb:550.json y /c/<cfg>/catalog/series/jincho_series.json', async () => {
+    const a = await get('/stream/movie/tmdb:550.json');
+    const ja = JSON.parse(a.text);
+    assert(a.status === 200 && ja.streams.length > 0, 'stream por id tmdb vacio');
+    const cfg = addon.encodeConfig({ p: ['lamovie'] });
+    const b = await get('/c/' + cfg + '/catalog/series/jincho_series.json');
+    const jb = JSON.parse(b.text);
+    assert(jb.metas.length === 20, 'catalogo via /c: ' + jb.metas.length);
+    return ja.streams.length + ' streams por tmdb:550; catalogo /c OK (' + jb.metas.length + ')';
   });
 
   await check('HTTP', 'rutas inexistentes y estaticos', async () => {

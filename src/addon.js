@@ -5,6 +5,7 @@ const path = require('path');
 const manager = require('../core/provider-manager');
 const { resolveTmdb } = require('../core/tmdb');
 const { validateAvailability, CLASS } = require('../core/roku-validator');
+const catalog = require('../core/catalog');
 
 const ADDON_ID = 'com.jincho.goldenmultisource';
 const CATEGORY_LABELS = {
@@ -66,8 +67,8 @@ function buildManifest(baseUrl, cfg) {
     logo: absolute(base, 'assets/logos/jincho.svg'),
     background: absolute(base, 'assets/logos/jincho-bg.svg'),
     types: ['movie', 'series'],
-    resources: ['stream'],
-    catalogs: [],
+    resources: ['catalog', 'meta', 'stream'],
+    catalogs: catalog.catalogDefinitions(),
     behaviorHints: {
       configurable: true,
       configurationRequired: false
@@ -111,12 +112,23 @@ function buildManifest(baseUrl, cfg) {
 }
 
 function parseStreamId(id, type) {
-  const parts = String(id || '').split(':');
-  const baseId = parts[0] || '';
-  const season = parts.length > 1 && parts[1] !== '' ? Number(parts[1]) : null;
-  const episode = parts.length > 2 && parts[2] !== '' ? Number(parts[2]) : null;
+  const raw = String(id || '');
   const typeNorm = type === 'series' || type === 'tv' ? 'tv' : 'movie';
-  return { baseId, season, episode, type: typeNorm };
+  const tm = raw.match(/^tmdb:(\d+)(?::(\d+))?(?::(\d+))?$/);
+  if (tm) {
+    return { baseId: 'tmdb:' + tm[1], season: tm[2] != null ? Number(tm[2]) : null, episode: tm[3] != null ? Number(tm[3]) : null, type: typeNorm };
+  }
+  const im = raw.match(/^(tt\d+)(?::(\d+))?(?::(\d+))?$/);
+  if (im) {
+    return { baseId: im[1], season: im[2] != null ? Number(im[2]) : null, episode: im[3] != null ? Number(im[3]) : null, type: typeNorm };
+  }
+  const parts = raw.split(':');
+  return {
+    baseId: parts[0] || '',
+    season: parts.length > 1 && parts[1] !== '' ? Number(parts[1]) : null,
+    episode: parts.length > 2 && parts[2] !== '' ? Number(parts[2]) : null,
+    type: typeNorm
+  };
 }
 
 async function handleStream(params) {
