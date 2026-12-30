@@ -16,6 +16,15 @@ async function jget(url, referer) {
 }
 
 async function getStreams(tmdbId, tipo, temporada, episodio) {
+  const solverUrl = process.env.CINEFLIX_SOLVER_URL;
+  if (solverUrl) {
+    try {
+      const esT = tipo === 'tv' || tipo === 'series';
+      const su = solverUrl.replace(/\/+$/, '') + '/?type=' + (esT ? 'tv' : 'movie') + '&id=' + encodeURIComponent(tmdbId) + '&season=' + (Number(temporada) || 1) + '&episode=' + (Number(episodio) || 1);
+      const r = await fetch(su, { headers: { Accept: 'application/json' } });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j.streams) && j.streams.length) return j.streams; }
+    } catch (e) {}
+  }
   const esSerie = tipo === 'tv' || tipo === 'series';
   const t = await jget(`https://api.themoviedb.org/3/${esSerie ? 'tv' : 'movie'}/${tmdbId}?api_key=${TMDB_KEY}&language=es-MX&append_to_response=alternative_titles`);
   const titulos = [t && (t.title || t.name), t && (t.original_title || t.original_name), ...(((t && t.alternative_titles && (t.alternative_titles.titles || t.alternative_titles.results)) || []).map((x) => x.title))].filter(Boolean);

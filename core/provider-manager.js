@@ -172,7 +172,10 @@ async function search(req) {
     delivered.sort(compareStreams);
   }
   if (r.rokuOnly !== false) {
-    delivered = delivered.filter((s) => s._jincho && s._jincho.roku && (s._jincho.roku.class === 'A' || s._jincho.roku.class === 'B'));
+    const soloA = delivered.filter((s) => s._jincho && s._jincho.roku && s._jincho.roku.class === 'A');
+    const conB = delivered.filter((s) => s._jincho && s._jincho.roku && s._jincho.roku.class === 'B');
+    delivered = soloA.length ? soloA : conB;
+    if (!soloA.length) { for (const s of delivered) { s.title = s.title + ' | AVISO: requiere cabeceras (si da acceso denegado, usa otro enlace)'; } }
   }
   const classes = {};
   for (const s of delivered) { const k = s._jincho.roku.class; classes[k] = (classes[k] || 0) + 1; }

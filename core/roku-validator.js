@@ -201,7 +201,7 @@ async function fetchSnippet(url, headers, timeoutMs) {
   try {
     const res = await fetch(url, {
       method: 'GET',
-      headers: Object.assign({ Range: 'bytes=0-1023', Accept: '*/*' }, headers || {}),
+      headers: Object.assign({ Range: 'bytes=0-1023', Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' }, headers || {}),
       redirect: 'follow',
       signal: ctrl.signal
     });
