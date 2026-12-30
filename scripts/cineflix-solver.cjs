@@ -55,7 +55,7 @@ async function resolve(type, id, season, episode) {
   try {
     const url = type === 'tv' ? 'https://cineflix.click/embed/tv/' + id + '/' + (season || 1) + '/' + (episode || 1) : 'https://cineflix.click/embed/movie/' + id;
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 70; i++) {
       await sleep(1500);
       if (await page.evaluate(() => window.__cfDone)) break;
       if (i >= 2 && i % 3 === 0) {
