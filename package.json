@@ -10,8 +10,11 @@
     "test": "node scripts/test.js",
     "smoke": "node scripts/smoke.js"
   },
+  "dependencies": {
+    "crypto-js": "4.2.0"
+  },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "author": "JINCHO",
   "license": "MIT"

@@ -5,7 +5,7 @@
       "src": "api/index.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{assets,config,core,docs,providers,src,vendor,node_modules}/**"
+        "includeFiles": "{assets,config,core,docs,providers,src,vendor}/**"
       }
     }
   ],
