@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
-  "logo": "/${clean}",
-  "background": "/${clean}",
+  "logo": "/assets/logos/jincho.svg",
+  "background": "/assets/logos/jincho-bg.svg",
   "types": [
     "movie",
     "series"
@@ -105,8 +105,8 @@
       "description": "Proveedor premium con enlaces directos en 1080p y enfoque Latino.",
       "author": "Doyrd",
       "file": "providers/movies-series/lamovie.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/lamovie.js",
+      "logo": "/assets/logos/lamovie.svg",
       "languages": [
         "es"
       ],
@@ -129,8 +129,8 @@
       "description": "Películas en Latino desde CineCalidad. Vimeos, VOE, StreamWish.",
       "author": "Doyrd",
       "file": "providers/movies-series/cinecalidad.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/cinecalidad.js",
+      "logo": "/assets/logos/cinecalidad.svg",
       "languages": [
         "es"
       ],
@@ -150,8 +150,8 @@
       "description": "Streams en Latino desde PelisSeriesHoy.",
       "author": "KennethJYS",
       "file": "providers/movies-series/peliserieshoy.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/peliserieshoy.js",
+      "logo": "/assets/logos/peliserieshoy.svg",
       "languages": [
         "es"
       ],
@@ -171,8 +171,8 @@
       "description": "Streams en Latino desde SeriesMetro. Fastream.",
       "author": "Doyrd",
       "file": "providers/movies-series/seriesmetro.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/seriesmetro.js",
+      "logo": "/assets/logos/seriesmetro.svg",
       "languages": [
         "es"
       ],
@@ -192,8 +192,8 @@
       "description": "Streams en Latino desde HackStore.",
       "author": "Doyrd",
       "file": "providers/movies-series/hackstore.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/hackstore.js",
+      "logo": "/assets/logos/hackstore.svg",
       "languages": [
         "es"
       ],
@@ -213,8 +213,8 @@
       "description": "Peliculas y series en Latino desde Cuevana.",
       "author": "Doyrd",
       "file": "providers/movies-series/cuevana.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/cuevana.js",
+      "logo": "/assets/logos/cuevana.svg",
       "languages": [
         "es"
       ],
@@ -234,8 +234,8 @@
       "description": "Peliculas y series en Latino desde PelisPedia.",
       "author": "Doyrd",
       "file": "providers/movies-series/pelispedia.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/pelispedia.js",
+      "logo": "/assets/logos/pelispedia.svg",
       "languages": [
         "es"
       ],
@@ -255,8 +255,8 @@
       "description": "Peliculas y series en Latino desde PelisPlus (pelisplushd.la).",
       "author": "Doyrd",
       "file": "providers/movies-series/pelisplus.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/pelisplus.js",
+      "logo": "/assets/logos/pelisplus.svg",
       "languages": [
         "es"
       ],
@@ -276,8 +276,8 @@
       "description": "Peliculas y series en Latino desde TioPlus.",
       "author": "Doyrd",
       "file": "providers/movies-series/tioplus.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/tioplus.js",
+      "logo": "/assets/logos/tioplus.svg",
       "languages": [
         "es"
       ],
@@ -297,8 +297,8 @@
       "description": "Peliculas, series y animes en Latino desde AllCalidad (API JSON propia).",
       "author": "Doyrd",
       "file": "providers/movies-series/allcalidad.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/allcalidad.js",
+      "logo": "/assets/logos/allcalidad.svg",
       "languages": [
         "es"
       ],
@@ -318,8 +318,8 @@
       "description": "Peliculas y series en Latino desde EntrePeliculasYSeries.",
       "author": "Doyrd",
       "file": "providers/movies-series/entrepeliculasyseries.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/entrepeliculasyseries.js",
+      "logo": "/assets/logos/entrepeliculasyseries.svg",
       "languages": [
         "es"
       ],
@@ -339,8 +339,8 @@
       "description": "Series y peliculas en Latino desde SeriesFlix.",
       "author": "AdrianJael",
       "file": "providers/movies-series/seriesflix.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/seriesflix.js",
+      "logo": "/assets/logos/seriesflix.svg",
       "languages": [
         "es"
       ],
@@ -360,8 +360,8 @@
       "description": "Peliculas en Español desde PeliculasFlix -- misma API GraphQL que Doramasflix, con respaldo de scraping HTML propio.",
       "author": "Doyrd",
       "file": "providers/movies-series/peliculasflix.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/peliculasflix.js",
+      "logo": "/assets/logos/peliculasflix.svg",
       "languages": [
         "es"
       ],
@@ -380,8 +380,8 @@
       "description": "Peliculas, series y anime en Latino desde VitaminaGG.",
       "author": "Comunidad Addon Latam",
       "file": "providers/movies-series/vitaminagg.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/vitaminagg.js",
+      "logo": "/assets/logos/vitaminagg.svg",
       "languages": [
         "es"
       ],
@@ -401,8 +401,8 @@
       "description": "Peliculas, series y animes desde Vimeus usando el ID de TMDB.",
       "author": "Doyrd",
       "file": "providers/movies-series/vimeus.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/vimeus.js",
+      "logo": "/assets/logos/vimeus.svg",
       "languages": [
         "es"
       ],
@@ -422,8 +422,8 @@
       "description": "Peliculas y series en Latino y Castellano desde HomeCine.",
       "author": "Doyrd",
       "file": "providers/movies-series/homecine.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/homecine.js",
+      "logo": "/assets/logos/homecine.svg",
       "languages": [
         "es"
       ],
@@ -443,8 +443,8 @@
       "description": "Peliculas y series en Latino desde AllPeliculas.",
       "author": "Doyrd",
       "file": "providers/movies-series/allpeliculasse.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/allpeliculasse.js",
+      "logo": "/assets/logos/allpeliculasse.svg",
       "languages": [
         "es"
       ],
@@ -464,8 +464,8 @@
       "description": "Peliculas y series gratis de Pluto TV (solo contenido bajo demanda, sin canales en vivo), con el catalogo del pais del usuario.",
       "author": "Doyrd",
       "file": "providers/movies-series/plutotv.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/plutotv.js",
+      "logo": "/assets/logos/plutotv.svg",
       "languages": [
         "es"
       ],
@@ -485,8 +485,8 @@
       "description": "Peliculas y series en Latino, Castellano y Subtitulado desde Gnula (gnula.life, con gnula.one de respaldo para peliculas).",
       "author": "Doyrd",
       "file": "providers/movies-series/gnula.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/gnula.js",
+      "logo": "/assets/logos/gnula.svg",
       "languages": [
         "es"
       ],
@@ -506,8 +506,8 @@
       "description": "Peliculas y series en Latino, Castellano y Subtitulado desde PelisHax (pelishaxpro.com).",
       "author": "Doyrd",
       "file": "providers/movies-series/pelishax.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/pelishax.js",
+      "logo": "/assets/logos/pelishax.svg",
       "languages": [
         "es"
       ],
@@ -527,8 +527,8 @@
       "description": "Peliculas y series en Latino desde PelisPanda, solo servidores en linea (sin torrents).",
       "author": "Doyrd",
       "file": "providers/movies-series/pelispanda.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/pelispanda.js",
+      "logo": "/assets/logos/pelispanda.svg",
       "languages": [
         "es"
       ],
@@ -548,8 +548,8 @@
       "description": "VidBolt: HLS 1080p con audio multi-idioma y subtitulos.",
       "author": "Comunidad Addon Latam",
       "file": "providers/movies-series/vidbolt.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/vidbolt.js",
+      "logo": "/assets/logos/vidbolt.svg",
       "languages": [
         "es"
       ],
@@ -571,8 +571,8 @@
       "description": "Vidnest: fuentes cifradas AES-GCM (MP4 / HLS).",
       "author": "Comunidad Addon Latam",
       "file": "providers/movies-series/vidnest.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/vidnest.js",
+      "logo": "/assets/logos/vidnest.svg",
       "languages": [
         "es"
       ],
@@ -595,8 +595,8 @@
       "description": "Series retro, anime y caricaturas",
       "author": "Doyrd",
       "file": "providers/movies-series/frikiseries.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/frikiseries.js",
+      "logo": "/assets/logos/frikiseries.svg",
       "languages": [
         "es"
       ],
@@ -619,8 +619,8 @@
       "description": "Peliculas y series en Latino, Castellano y Subtitulado desde UnlimPlay.",
       "author": "Doyrd",
       "file": "providers/movies-series/unlimplay.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/movies-series/unlimplay.js",
+      "logo": "/assets/logos/unlimplay.svg",
       "languages": [
         "es"
       ],
@@ -640,8 +640,8 @@
       "description": "Anime subtitulado y doblado desde AnimeAV1.",
       "author": "Doyrd",
       "file": "providers/anime/animeav1.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/anime/animeav1.js",
+      "logo": "/assets/logos/animeav1.svg",
       "languages": [
         "es"
       ],
@@ -661,8 +661,8 @@
       "description": "Anime en Latino desde AnimeJL (anime-jl.net). Aviso: el sitio original usa Cloudflare, puede fallar si el bloqueo esta activo.",
       "author": "Doyrd",
       "file": "providers/anime/animejl.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/anime/animejl.js",
+      "logo": "/assets/logos/animejl.svg",
       "languages": [
         "es"
       ],
@@ -682,8 +682,8 @@
       "description": "Anime subtitulado desde Monoschinos.",
       "author": "Doyrd",
       "file": "providers/anime/monoschinos.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/anime/monoschinos.js",
+      "logo": "/assets/logos/monoschinos.svg",
       "languages": [
         "es"
       ],
@@ -703,8 +703,8 @@
       "description": "Anime subtitulado desde TioAnime.",
       "author": "Doyrd",
       "file": "providers/anime/tioanime.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/anime/tioanime.js",
+      "logo": "/assets/logos/tioanime.svg",
       "languages": [
         "es"
       ],
@@ -724,8 +724,8 @@
       "description": "Anime en Latino, Castellano y Subtitulado desde Henaojara.",
       "author": "Doyrd",
       "file": "providers/anime/henaojara.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/anime/henaojara.js",
+      "logo": "/assets/logos/henaojara.svg",
       "languages": [
         "es"
       ],
@@ -745,8 +745,8 @@
       "description": "Donghuas (animacion china) en Español desde MundoDonghua.",
       "author": "Doyrd",
       "file": "providers/donghua/mundodonghua.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/donghua/mundodonghua.js",
+      "logo": "/assets/logos/mundodonghua.svg",
       "languages": [
         "es"
       ],
@@ -765,8 +765,8 @@
       "description": "Donghuas subtitulados al espanol desde DonghuaLife (solo capitulos gratuitos, sin VIP).",
       "author": "Doyrd",
       "file": "providers/donghua/donghualife.js",
-      "path": "/${clean}",
-      "logo": "/${clean}",
+      "path": "/providers/donghua/donghualife.js",
+      "logo": "/assets/logos/donghualife.svg",
       "languages": [
         "es"
       ],

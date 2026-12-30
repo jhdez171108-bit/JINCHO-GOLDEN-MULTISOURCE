@@ -45,7 +45,7 @@ function enabledFromConfig(cfg) {
 function absolute(baseUrl, rel) {
   const clean = String(rel || '').replace(/^\/+/, '');
   const base = String(baseUrl || '').replace(/\/+$/, '');
-  return base ? `${base}/${clean}` : '/${clean}';
+  return base ? `${base}/${clean}` : `/${clean}`;
 }
 
 function buildManifest(baseUrl, cfg) {
