@@ -191,3 +191,20 @@ Total: 5 streams · duplicados eliminados: 0 · tiempo: 6502 ms
 - [ ] Instalacion real en Stremio y reproduccion en Roku OS (H.264/AAC en MP4/HLS).
 - [ ] Reproduccion efectiva de cada enlace (las pruebas de este reporte verifican disponibilidad de streams y clasificacion, no la reproduccion en Roku).
 - [ ] Despliegue en Vercel/Render (el codigo serverless esta incluido pero no se ha desplegado en esta sesion).
+
+## Verificacion en produccion (Vercel, 2026-12-30)
+
+Desplegado en https://jincho-golden-multisource.vercel.app (equipo `jincho`, plan Hobby, funcion `api/index.js` con `crypto-js` resuelto al bundle vendorizado).
+
+| Prueba | Resultado |
+|---|---|
+| GET /health | 200, 32/32 proveedores disponibles |
+| GET /manifest.json | 200 |
+| GET /configure | 200 (HTML) |
+| GET /assets/logos/jincho.svg | 200 |
+| GET /stream/movie/tt0137523.json (Fight Club) | 200, 17 streams, 31/31 proveedores OK (0 errores), 13.7 s en frio |
+| Misma busqueda repetida | 200, 0.3 s (cache) |
+| GET /stream/series/tt0903747:1:1.json (Breaking Bad) | 200, 17 streams, 6.8 s |
+| GET /stream/series/tt2560140:1:1.json (Attack on Titan) | 200, 28 streams, 10.2 s |
+
+Pendiente: instalacion/reproduccion real en la app Nuvio/Stremio y en dispositivo Roku.

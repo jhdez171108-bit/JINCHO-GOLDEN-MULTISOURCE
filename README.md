@@ -85,3 +85,10 @@ GitHub es la fuente de distribución. Para añadir/actualizar un scraper: reempl
 ## Créditos
 
 Proveedores adaptados de los scrapers públicos de la comunidad latina para Nuvio: `Droydr13/pluggin-latino` (base de 29 proveedores), `pirs02/Nuvio-Repack-Latam` (VitaminaGG), `yoruix/nuvio-providers` (Vidnest) y `justemir84/nuvio-dexter-plugin` (VidBolt). `crypto-js` 4.2.0 (MIT) vendorizado.
+## URL publicada (producción)
+
+- Addon (Vercel, plan Hobby): **https://jincho-golden-multisource.vercel.app/manifest.json**
+- Configurador: https://jincho-golden-multisource.vercel.app/configure
+- Salud: https://jincho-golden-multisource.vercel.app/health
+
+Instalar: en Stremio (*Addons → Instalar desde URL*) o en Nuvio (*Ajustes → Addons*) pega la URL del manifest (o la URL `/c/<config>/manifest.json` que genera `/configure`).

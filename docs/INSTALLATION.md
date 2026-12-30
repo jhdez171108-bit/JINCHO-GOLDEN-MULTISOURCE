@@ -16,6 +16,8 @@ Para usarlo desde otro dispositivo de la red local, usa la IP del equipo (p. ej.
 
 ## 2. Vercel (gratis, sin VPS)
 
+> Ya desplegado en https://jincho-golden-multisource.vercel.app/manifest.json (equipo `jincho`, plan Hobby).
+
 1. Sube el repositorio a GitHub.
 2. En Vercel: *Add New → Project* → importa el repositorio (framework: Other).
 3. Sin configuración extra: `vercel.json` redirige todo a `api/index.js` (mismo router que `src/server.js`).
