@@ -10,7 +10,7 @@ const http = require('http');
 const path = require('path');
 
 let puppeteer;
-try { puppeteer = require('puppeteer-core'); } catch (e) { console.error('Falta puppeteer-core: ejecuta npm i puppeteer-core'); process.exit(1); }
+try { puppeteer = require('puppeteer-core'); } catch (e) { console.error('Error puppeteer-core:', e && e.message); process.exit(1); }
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const PORT = Number(process.env.SOLVER_PORT || 8795);
 const HEADLESS = String(process.env.SOLVER_HEADLESS || '') === '1';
@@ -23,7 +23,7 @@ async function getBrowser() {
       executablePath: CHROME,
       headless: HEADLESS ? 'new' : false,
       userDataDir: path.join(process.env.TEMP || '/tmp', 'jincho-cineflix-profile'),
-      args: ['--no-sandbox', '--disable-blink-features=AutomationControlled', '--lang=es-MX', '--window-size=900,650', '--window-position=60,60']
+      args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--disable-extensions', '--no-first-run', '--disable-background-networking', '--disable-sync', '--disable-software-rasterizer', '--blink-settings=imagesEnabled=false', '--disable-blink-features=AutomationControlled', '--lang=es-MX', '--window-size=900,650', '--window-position=60,60']
     });
   }
   return browserPromise;
@@ -52,9 +52,22 @@ async function resolve(type, id, season, episode) {
     };
   });
   try {
-    const url = type === 'tv' ? 'https://cineflix.click/ver/serie/' + id + '/' + (season || 1) + '/' + (episode || 1) : 'https://cineflix.click/ver/pelicula/' + id;
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    for (let i = 0; i < 32; i++) { await sleep(1500); if (await page.evaluate(() => window.__cfDone)) break; }
+    const url = type === 'tv' ? 'https://cineflix.click/embed/tv/' + id + '/' + (season || 1) + '/' + (episode || 1) : 'https://cineflix.click/embed/movie/' + id;
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    for (let i = 0; i < 26; i++) {
+      await sleep(1500);
+      if (await page.evaluate(() => window.__cfDone)) break;
+      if (i >= 2 && i % 3 === 0) {
+        try {
+          for (const f of page.frames()) {
+            if (f.url().includes('challenges.cloudflare.com')) {
+              const el = await f.$('input[type=checkbox], label, input');
+              if (el) await el.click().catch(() => {});
+            }
+          }
+        } catch (e) {}
+      }
+    }
     const log = await page.evaluate(() => window.__cfLog.join(''));
     const re = /data: (\{"sources":\[.*?\]\})/g;
     let m; const streams = [];
@@ -82,6 +95,7 @@ http.createServer(async (req, res) => {
   const id = String(u.searchParams.get('id') || '').replace(/[^0-9]/g, '');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-store');
   if (!id) { res.writeHead(400); return res.end(JSON.stringify({ error: 'id requerido' })); }
   try {
     const streams = await resolve(type, id, Number(u.searchParams.get('season')) || 1, Number(u.searchParams.get('episode')) || 1);
