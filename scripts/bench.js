@@ -1,13 +1,13 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const { probeRoku } = require('./core/roku-validator');
+const { probeRoku } = require('../core/roku-validator');
 const CAND=process.argv[2]==='cand';
-const dir=path.join(__dirname,'.cand');
-const reg=JSON.parse(fs.readFileSync(path.join(__dirname,'config','providers.json'),'utf8'));
+const dir=path.join(__dirname,'..','.cand');
+const reg=JSON.parse(fs.readFileSync(path.join(__dirname,'..','config','providers.json'),'utf8'));
 const only=process.argv[3]?process.argv[3].split(','):null;
 const entries = CAND
   ? fs.readdirSync(dir).filter(f=>f.endsWith('.js')).map(f=>({ id:f.replace(/\.js$/,''), load:()=>require(path.join(dir,f)) }))
-  : reg.map(p=>({ id:p.id, load:()=>require(path.join(__dirname,p.file)) }));
+  : reg.map(p=>({ id:p.id, load:()=>require(path.join(__dirname,'..',p.file)) }));
 const TESTS=[
  {n:'movie550',tmdb:'550',t:'movie'},
  {n:'tv1396',tmdb:'1396',t:'tv',s:1,e:1},

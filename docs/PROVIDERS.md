@@ -71,3 +71,8 @@ Cada archivo exporta `getStreams(tmdbId, tipo, temporada, episodio)` y devuelve 
 ## Estado de disponibilidad
 
 `/health` y `/api/providers` informan cuántos proveedores están disponibles (archivo presente y módulo cargado). Si un sitio de origen cambia, solo ese proveedor devuelve 0/error; el reporte por búsqueda (`?debug=1`) indica el error exacto de cada uno.
+## Estado actual (v1.8.0)
+
+- Registro: 54 proveedores (25 activos por defecto y 29 desactivados por no responder o no entregar enlaces verificados en Roku OS; se pueden volver a activar desde /configure).
+- Activos: lamovie, cinecalidad, hackstore, cuevana, allcalidad, allpeliculasse, gnula, pelishax, pelispanda, vidbolt, animeav1, henaojara, mundodonghua, donghualife, areshd, cinehdplus, jkanime, katanime, latanime, moviebox, pelisgo, xupalace, gnulahd, pelis182, tiodonghua.
+- Cada busqueda entrega solo enlaces clase A (sin cabeceras) o B (con cabeceras), verificados por HTTP (HLS #EXTM3U, MP4 u otro video).
