@@ -9,6 +9,21 @@ const { filterAndSort } = require('./language-filter');
 const { dedupe } = require('./deduplicator');
 
 const ROOT = path.join(__dirname, '..');
+const Module = require('module');
+
+// Los scrapers hacen require('crypto-js'); se resuelve siempre al bundle vendorizado para que funcione
+// en serverless (Vercel) aunque node_modules no forme parte de la funcion.
+const CRYPTO_VENDOR = path.join(ROOT, 'vendor', 'crypto-js.js');
+if (!Module.__jinchoCryptoPatched) {
+  const originalResolve = Module._resolveFilename;
+  Module._resolveFilename = function jinchoResolve(request, parent, isMain, options) {
+    if (request === 'crypto-js') {
+      try { return originalResolve.call(this, CRYPTO_VENDOR, parent, isMain, options); } catch (e) { /* sigue al resolucion normal */ }
+    }
+    return originalResolve.call(this, request, parent, isMain, options);
+  };
+  Module.__jinchoCryptoPatched = true;
+}
 const PROVIDERS_FILE = path.join(ROOT, 'config', 'providers.json');
 const CATEGORIES = ['movies-series', 'anime', 'donghua'];
 
