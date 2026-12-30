@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{assets,config,core,docs,providers,src}/**",
+      "includeFiles": "{assets,config,core,docs,providers,src,vendor,node_modules}/**",
       "maxDuration": 60
     }
   },
