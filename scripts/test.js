@@ -49,7 +49,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(manifestJson.resources.includes('catalog') && manifestJson.resources.includes('meta'), 'resources sin catalog/meta');
     assert(Array.isArray(manifestJson.catalogs) && manifestJson.catalogs.length >= 25, 'catalogs insuficientes: ' + (manifestJson.catalogs && manifestJson.catalogs.length));
     assert(Array.isArray(manifestJson.types) && manifestJson.types.includes('movie') && manifestJson.types.includes('series'), 'types');
-    assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 32, 'providers != 32');
+    assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 50, 'providers != 50: ' + (manifestJson.providers && manifestJson.providers.length));
     assert(manifestJson.catalogs.filter((c) => c.type === 'movie').length >= 10 && manifestJson.catalogs.filter((c) => c.type === 'series').length >= 10, 'catalogos por tipo insuficientes');
     assert(Array.isArray(manifestJson.categories) && manifestJson.categories.length === 3, 'categories != 3');
     return `${manifestJson.providers.length} proveedores, ${manifestJson.categories.length} categorias, v${manifestJson.version}`;
@@ -70,7 +70,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   });
 
   out('\n== 2. Carga de modulos ==');
-  await check('Modulos', 'los 32 proveedores cargan y exportan getStreams', () => {
+  await check('Modulos', 'los 50 proveedores cargan y exportan getStreams', () => {
     const list = manager.listProviders();
     const bad = [];
     for (const p of list) {
@@ -153,7 +153,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const broken = { id: 'roto', name: 'Roto', module: { getStreams: () => { throw new Error('fallo simulado'); } } };
     const slow = { id: 'lento', name: 'Lento', module: { getStreams: () => new Promise((r) => setTimeout(() => r([]), 5000)) } };
     const okMod = { id: 'falso_ok', name: 'Falso OK', module: { getStreams: () => [{ name: 'Falso', title: 'Falso', url: 'https://cdn.example.com/test/master.m3u8', quality: '1080p', language: 'Latino' }] } };
-    const r = await manager.search({ tmdbId: '550', type: 'movie', enabled: [], extraProviders: [broken, slow, okMod], timeoutMs: 1500, useCache: false });
+    const r = await manager.search({ tmdbId: '550', type: 'movie', enabled: [], extraProviders: [broken, slow, okMod], timeoutMs: 1500, useCache: false, verify: false, rokuOnly: false });
     const rep = (id) => r.report.providers.find((p) => p.id === id);
     assert(rep('roto') && rep('roto').ok === false && /fallo simulado/.test(rep('roto').error.message), 'roto no reporto error');
     assert(rep('lento') && rep('lento').ok === false && rep('lento').error.code === 'TIMEOUT', 'lento no dio timeout');
@@ -211,7 +211,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const r = await get('/manifest.json');
     assert(r.status === 200 && r.type.includes('json'), 'status/tipo');
     const j = JSON.parse(r.text);
-    assert(j.name === 'JINCHO GOLDEN MULTISOURCE' && j.providers.length === 32, 'contenido');
+    assert(j.name === 'JINCHO GOLDEN MULTISOURCE' && j.providers.length === 50, 'contenido');
     return `200, ${j.providers.length} proveedores`;
   });
 
@@ -226,38 +226,41 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   await check('HTTP', 'GET /monitor', async () => {
     const r = await get('/monitor');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.status === 'ok' && j.providers.available === 32 && j.cache, 'monitor');
+    assert(r.status === 200 && j.status === 'ok' && j.providers.available === 50 && j.cache, 'monitor');
     return 'ok, ' + j.providers.available + '/' + j.providers.total + ' proveedores, peticiones=' + j.requests.sinceInstanceStart;
   });
 
   await check('HTTP', 'GET /api/providers', async () => {
     const r = await get('/api/providers');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.providers.length === 32, 'proveedores');
+    assert(r.status === 200 && j.providers.length === 50, 'proveedores');
     return `200, ${j.providers.length} proveedores`;
   });
 
   await check('HTTP', 'GET /health', async () => {
     const r = await get('/health');
     const j = JSON.parse(r.text);
-    assert(r.status === 200 && j.status === 'ok' && j.available === 32, 'health');
+    assert(r.status === 200 && j.status === 'ok' && j.available === 50, 'health');
     return `ok, disponibles ${j.available}/32`;
   });
 
-  await check('HTTP', 'GET /stream/movie/tt0137523.json (Fight Club)', async () => {
-    const r = await get('/stream/movie/tt0137523.json');
+  await check('HTTP', 'GET /stream/movie/tt0137523.json (Fight Club, solo Roku A/B)', async () => {
+    const r = await get('/stream/movie/tt0137523.json?debug=1');
     assert(r.status === 200, 'status ' + r.status);
     const j = JSON.parse(r.text);
     assert(Array.isArray(j.streams) && j.streams.length > 0, 'sin streams');
+    const classes = (j.report && j.report.classes) || {};
+    assert(Object.keys(classes).every((k) => k === 'A' || k === 'B'), 'clases no Roku entregadas: ' + JSON.stringify(classes));
+    assert(classes.A > 0, 'sin enlaces Roku A verificados: ' + JSON.stringify(classes));
     for (const s of j.streams) {
       assert(typeof s.name === 'string' && typeof s.title === 'string' && /^https?:\/\//.test(s.url), 'stream invalido: ' + JSON.stringify(s).slice(0, 120));
       assert(!s._jincho, 'campo interno filtrado');
     }
-    return `${j.streams.length} streams, primer enlace: ${j.streams[0].url.slice(0, 70)}...`;
+    return `${j.streams.length} streams (A:${classes.A} B:${classes.B}), primer enlace: ${j.streams[0].url.slice(0, 70)}...`;
   });
 
-  await check('HTTP', 'config por ruta /c/<cfg>/stream/movie/tt0137523.json (solo lamovie)', async () => {
-    const cfg = addon.encodeConfig({ p: ['lamovie'], other: false });
+  await check('HTTP', 'config por ruta /c/<cfg>/stream/movie/tt0137523.json (solo gnula)', async () => {
+    const cfg = addon.encodeConfig({ p: ['gnula'], other: false });
     const m = await get(`/c/${cfg}/manifest.json`);
     const mj = JSON.parse(m.text);
     assert(mj.providers.filter((p) => p.enabled).length === 1, 'manifest configurado debe tener 1 proveedor activo');
@@ -265,8 +268,9 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const j = JSON.parse(r.text);
     assert(Array.isArray(j.streams), 'streams');
     assert(j.report.totalProviders === 1, 'debio consultar solo 1 proveedor, fueron ' + j.report.totalProviders);
-    assert(j.streams.every((s) => s.name.includes('LaMovie')), 'stream de otro proveedor');
-    return `${j.streams.length} streams solo de LaMovie`;
+    assert(j.streams.length > 0, 'sin streams verificados de gnula');
+    assert(j.streams.every((s) => s.name.includes('Gnula')), 'stream de otro proveedor');
+    return `${j.streams.length} streams solo de Gnula`;
   });
 
   await check('HTTP', 'GET /stream/series/tt0903747:1:1.json (Breaking Bad)', async () => {

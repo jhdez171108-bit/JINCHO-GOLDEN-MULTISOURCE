@@ -1,739 +1,1065 @@
 [
-    {
-        "id":  "lamovie",
-        "name":  "LaMovie",
-        "category":  "movies-series",
-        "description":  "Proveedor premium con enlaces directos en 1080p y enfoque Latino.",
-        "version":  "3.7.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/lamovie.js",
-        "logo":  "assets/logos/lamovie.svg",
-        "logoRemote":  "https://lamovie.cc/img/favicon.png",
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-                        "m3u8",
-                        "mp4"
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "cinecalidad",
-        "name":  "CineCalidad",
-        "category":  "movies-series",
-        "description":  "Películas en Latino desde CineCalidad. Vimeos, VOE, StreamWish.",
-        "version":  "3.8.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/cinecalidad.js",
-        "logo":  "assets/logos/cinecalidad.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "peliserieshoy",
-        "name":  "PelisSeriesHoy",
-        "category":  "movies-series",
-        "description":  "Streams en Latino desde PelisSeriesHoy.",
-        "version":  "3.7.10",
-        "author":  "KennethJYS",
-        "file":  "providers/movies-series/peliserieshoy.js",
-        "logo":  "assets/logos/peliserieshoy.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "seriesmetro",
-        "name":  "SeriesMetro",
-        "category":  "movies-series",
-        "description":  "Streams en Latino desde SeriesMetro. Fastream.",
-        "version":  "3.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/seriesmetro.js",
-        "logo":  "assets/logos/seriesmetro.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "hackstore",
-        "name":  "HackStore",
-        "category":  "movies-series",
-        "description":  "Streams en Latino desde HackStore.",
-        "version":  "3.7.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/hackstore.js",
-        "logo":  "assets/logos/hackstore.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "cuevana",
-        "name":  "Cuevana",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde Cuevana.",
-        "version":  "2.7.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/cuevana.js",
-        "logo":  "assets/logos/cuevana.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "pelispedia",
-        "name":  "PelisPedia",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde PelisPedia.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/pelispedia.js",
-        "logo":  "assets/logos/pelispedia.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "pelisplus",
-        "name":  "PelisPlus",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde PelisPlus (pelisplushd.la).",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/pelisplus.js",
-        "logo":  "assets/logos/pelisplus.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "tioplus",
-        "name":  "TioPlus",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde TioPlus.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/tioplus.js",
-        "logo":  "assets/logos/tioplus.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "allcalidad",
-        "name":  "AllCalidad",
-        "category":  "movies-series",
-        "description":  "Peliculas, series y animes en Latino desde AllCalidad (API JSON propia).",
-        "version":  "2.7.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/allcalidad.js",
-        "logo":  "assets/logos/allcalidad.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "entrepeliculasyseries",
-        "name":  "EntrePeliculasYSeries",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde EntrePeliculasYSeries.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/entrepeliculasyseries.js",
-        "logo":  "assets/logos/entrepeliculasyseries.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "seriesflix",
-        "name":  "SeriesFlix",
-        "category":  "movies-series",
-        "description":  "Series y peliculas en Latino desde SeriesFlix.",
-        "version":  "1.6.10",
-        "author":  "AdrianJael",
-        "file":  "providers/movies-series/seriesflix.js",
-        "logo":  "assets/logos/seriesflix.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "peliculasflix",
-        "name":  "PeliculasFlix",
-        "category":  "movies-series",
-        "description":  "Peliculas en Español desde PeliculasFlix -- misma API GraphQL que Doramasflix, con respaldo de scraping HTML propio.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/peliculasflix.js",
-        "logo":  "assets/logos/peliculasflix.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "vitaminagg",
-        "name":  "VitaminaGG",
-        "category":  "movies-series",
-        "description":  "Peliculas, series y anime en Latino desde VitaminaGG.",
-        "version":  "2.6.10",
-        "author":  "Comunidad Addon Latam",
-        "file":  "providers/movies-series/vitaminagg.js",
-        "logo":  "assets/logos/vitaminagg.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "vimeus",
-        "name":  "Vimeus",
-        "category":  "movies-series",
-        "description":  "Peliculas, series y animes desde Vimeus usando el ID de TMDB.",
-        "version":  "1.1.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/vimeus.js",
-        "logo":  "assets/logos/vimeus.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "homecine",
-        "name":  "HomeCine",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino y Castellano desde HomeCine.",
-        "version":  "1.1.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/homecine.js",
-        "logo":  "assets/logos/homecine.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "allpeliculasse",
-        "name":  "AllpeliculasSE",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde AllPeliculas.",
-        "version":  "1.1.10",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/allpeliculasse.js",
-        "logo":  "assets/logos/allpeliculasse.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "plutotv",
-        "name":  "Pluto TV",
-        "category":  "movies-series",
-        "description":  "Peliculas y series gratis de Pluto TV (solo contenido bajo demanda, sin canales en vivo), con el catalogo del pais del usuario.",
-        "version":  "1.0.7",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/plutotv.js",
-        "logo":  "assets/logos/plutotv.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "gnula",
-        "name":  "Gnula",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino, Castellano y Subtitulado desde Gnula (gnula.life, con gnula.one de respaldo para peliculas).",
-        "version":  "2.0.6",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/gnula.js",
-        "logo":  "assets/logos/gnula.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "pelishax",
-        "name":  "PelisHax",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino, Castellano y Subtitulado desde PelisHax (pelishaxpro.com).",
-        "version":  "1.0.3",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/pelishax.js",
-        "logo":  "assets/logos/pelishax.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "pelispanda",
-        "name":  "PelisPanda",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino desde PelisPanda, solo servidores en linea (sin torrents).",
-        "version":  "1.0.3",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/pelispanda.js",
-        "logo":  "assets/logos/pelispanda.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "vidbolt",
-        "name":  "VidBolt",
-        "category":  "movies-series",
-        "description":  "VidBolt: HLS 1080p con audio multi-idioma y subtitulos.",
-        "version":  "1.1.0",
-        "author":  "Comunidad Addon Latam",
-        "file":  "providers/movies-series/vidbolt.js",
-        "logo":  "assets/logos/vidbolt.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-                        "m3u8"
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "vidnest",
-        "name":  "Vidnest",
-        "category":  "movies-series",
-        "description":  "Vidnest: fuentes cifradas AES-GCM (MP4 / HLS).",
-        "version":  "1.0.0",
-        "author":  "Comunidad Addon Latam",
-        "file":  "providers/movies-series/vidnest.js",
-        "logo":  "assets/logos/vidnest.svg",
-        "logoRemote":  "https://vidnest.fun/favicon.ico",
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-                        "mp4",
-                        "m3u8"
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "frikiseries",
-        "name":  "FrikiSeries",
-        "category":  "movies-series",
-        "description":  "Series retro, anime y caricaturas",
-        "version":  "1.0.0",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/frikiseries.js",
-        "logo":  "assets/logos/frikiseries.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-                        "m3u8",
-                        "mp4"
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "unlimplay",
-        "name":  "UnlimPlay",
-        "category":  "movies-series",
-        "description":  "Peliculas y series en Latino, Castellano y Subtitulado desde UnlimPlay.",
-        "version":  "2.0.0",
-        "author":  "Doyrd",
-        "file":  "providers/movies-series/unlimplay.js",
-        "logo":  "assets/logos/unlimplay.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "animeav1",
-        "name":  "AnimeAV1",
-        "category":  "anime",
-        "description":  "Anime subtitulado y doblado desde AnimeAV1.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/anime/animeav1.js",
-        "logo":  "assets/logos/animeav1.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "animejl",
-        "name":  "AnimeJL",
-        "category":  "anime",
-        "description":  "Anime en Latino desde AnimeJL (anime-jl.net). Aviso: el sitio original usa Cloudflare, puede fallar si el bloqueo esta activo.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/anime/animejl.js",
-        "logo":  "assets/logos/animejl.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "monoschinos",
-        "name":  "Monoschinos",
-        "category":  "anime",
-        "description":  "Anime subtitulado desde Monoschinos.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/anime/monoschinos.js",
-        "logo":  "assets/logos/monoschinos.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "tioanime",
-        "name":  "TioAnime",
-        "category":  "anime",
-        "description":  "Anime subtitulado desde TioAnime.",
-        "version":  "2.6.10",
-        "author":  "Doyrd",
-        "file":  "providers/anime/tioanime.js",
-        "logo":  "assets/logos/tioanime.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "henaojara",
-        "name":  "Henaojara",
-        "category":  "anime",
-        "description":  "Anime en Latino, Castellano y Subtitulado desde Henaojara.",
-        "version":  "1.1.10",
-        "author":  "Doyrd",
-        "file":  "providers/anime/henaojara.js",
-        "logo":  "assets/logos/henaojara.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "mundodonghua",
-        "name":  "MundoDonghua",
-        "category":  "donghua",
-        "description":  "Donghuas (animacion china) en Español desde MundoDonghua.",
-        "version":  "2.7.10",
-        "author":  "Doyrd",
-        "file":  "providers/donghua/mundodonghua.js",
-        "logo":  "assets/logos/mundodonghua.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    },
-    {
-        "id":  "donghualife",
-        "name":  "DonghuaLife",
-        "category":  "donghua",
-        "description":  "Donghuas subtitulados al espanol desde DonghuaLife (solo capitulos gratuitos, sin VIP).",
-        "version":  "1.0.5",
-        "author":  "Doyrd",
-        "file":  "providers/donghua/donghualife.js",
-        "logo":  "assets/logos/donghualife.svg",
-        "logoRemote":  null,
-        "languages":  [
-                          "es"
-                      ],
-        "formats":  [
-
-                    ],
-        "supportedTypes":  [
-                               "movie",
-                               "tv"
-                           ],
-        "homepage":  null,
-        "enabled":  true
-    }
+  {
+    "id": "lamovie",
+    "name": "LaMovie",
+    "category": "movies-series",
+    "description": "Proveedor premium con enlaces directos en 1080p y enfoque Latino.",
+    "version": "3.7.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/lamovie.js",
+    "logo": "assets/logos/lamovie.svg",
+    "logoRemote": "https://lamovie.cc/img/favicon.png",
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "cinecalidad",
+    "name": "CineCalidad",
+    "category": "movies-series",
+    "description": "Películas en Latino desde CineCalidad. Vimeos, VOE, StreamWish.",
+    "version": "3.8.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/cinecalidad.js",
+    "logo": "assets/logos/cinecalidad.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "peliserieshoy",
+    "name": "PelisSeriesHoy",
+    "category": "movies-series",
+    "description": "Streams en Latino desde PelisSeriesHoy.",
+    "version": "3.7.10",
+    "author": "KennethJYS",
+    "file": "providers/movies-series/peliserieshoy.js",
+    "logo": "assets/logos/peliserieshoy.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "seriesmetro",
+    "name": "SeriesMetro",
+    "category": "movies-series",
+    "description": "Streams en Latino desde SeriesMetro. Fastream.",
+    "version": "3.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/seriesmetro.js",
+    "logo": "assets/logos/seriesmetro.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "hackstore",
+    "name": "HackStore",
+    "category": "movies-series",
+    "description": "Streams en Latino desde HackStore.",
+    "version": "3.7.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/hackstore.js",
+    "logo": "assets/logos/hackstore.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "cuevana",
+    "name": "Cuevana",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde Cuevana.",
+    "version": "2.7.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/cuevana.js",
+    "logo": "assets/logos/cuevana.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelispedia",
+    "name": "PelisPedia",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde PelisPedia.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/pelispedia.js",
+    "logo": "assets/logos/pelispedia.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelisplus",
+    "name": "PelisPlus",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde PelisPlus (pelisplushd.la).",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/pelisplus.js",
+    "logo": "assets/logos/pelisplus.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "tioplus",
+    "name": "TioPlus",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde TioPlus.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/tioplus.js",
+    "logo": "assets/logos/tioplus.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "allcalidad",
+    "name": "AllCalidad",
+    "category": "movies-series",
+    "description": "Peliculas, series y animes en Latino desde AllCalidad (API JSON propia).",
+    "version": "2.7.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/allcalidad.js",
+    "logo": "assets/logos/allcalidad.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "entrepeliculasyseries",
+    "name": "EntrePeliculasYSeries",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde EntrePeliculasYSeries.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/entrepeliculasyseries.js",
+    "logo": "assets/logos/entrepeliculasyseries.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "seriesflix",
+    "name": "SeriesFlix",
+    "category": "movies-series",
+    "description": "Series y peliculas en Latino desde SeriesFlix.",
+    "version": "1.6.10",
+    "author": "AdrianJael",
+    "file": "providers/movies-series/seriesflix.js",
+    "logo": "assets/logos/seriesflix.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "peliculasflix",
+    "name": "PeliculasFlix",
+    "category": "movies-series",
+    "description": "Peliculas en Español desde PeliculasFlix -- misma API GraphQL que Doramasflix, con respaldo de scraping HTML propio.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/peliculasflix.js",
+    "logo": "assets/logos/peliculasflix.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "vitaminagg",
+    "name": "VitaminaGG",
+    "category": "movies-series",
+    "description": "Peliculas, series y anime en Latino desde VitaminaGG.",
+    "version": "2.6.10",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/vitaminagg.js",
+    "logo": "assets/logos/vitaminagg.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "vimeus",
+    "name": "Vimeus",
+    "category": "movies-series",
+    "description": "Peliculas, series y animes desde Vimeus usando el ID de TMDB.",
+    "version": "1.1.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/vimeus.js",
+    "logo": "assets/logos/vimeus.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "homecine",
+    "name": "HomeCine",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino y Castellano desde HomeCine.",
+    "version": "1.1.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/homecine.js",
+    "logo": "assets/logos/homecine.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "allpeliculasse",
+    "name": "AllpeliculasSE",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde AllPeliculas.",
+    "version": "1.1.10",
+    "author": "Doyrd",
+    "file": "providers/movies-series/allpeliculasse.js",
+    "logo": "assets/logos/allpeliculasse.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "plutotv",
+    "name": "Pluto TV",
+    "category": "movies-series",
+    "description": "Peliculas y series gratis de Pluto TV (solo contenido bajo demanda, sin canales en vivo), con el catalogo del pais del usuario.",
+    "version": "1.0.7",
+    "author": "Doyrd",
+    "file": "providers/movies-series/plutotv.js",
+    "logo": "assets/logos/plutotv.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "gnula",
+    "name": "Gnula",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino, Castellano y Subtitulado desde Gnula (gnula.life, con gnula.one de respaldo para peliculas).",
+    "version": "2.0.6",
+    "author": "Doyrd",
+    "file": "providers/movies-series/gnula.js",
+    "logo": "assets/logos/gnula.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelishax",
+    "name": "PelisHax",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino, Castellano y Subtitulado desde PelisHax (pelishaxpro.com).",
+    "version": "1.0.3",
+    "author": "Doyrd",
+    "file": "providers/movies-series/pelishax.js",
+    "logo": "assets/logos/pelishax.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelispanda",
+    "name": "PelisPanda",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde PelisPanda, solo servidores en linea (sin torrents).",
+    "version": "1.0.3",
+    "author": "Doyrd",
+    "file": "providers/movies-series/pelispanda.js",
+    "logo": "assets/logos/pelispanda.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "vidbolt",
+    "name": "VidBolt",
+    "category": "movies-series",
+    "description": "VidBolt: HLS 1080p con audio multi-idioma y subtitulos.",
+    "version": "1.1.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/vidbolt.js",
+    "logo": "assets/logos/vidbolt.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "vidnest",
+    "name": "Vidnest",
+    "category": "movies-series",
+    "description": "Vidnest: fuentes cifradas AES-GCM (MP4 / HLS).",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/vidnest.js",
+    "logo": "assets/logos/vidnest.svg",
+    "logoRemote": "https://vidnest.fun/favicon.ico",
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "mp4",
+      "m3u8"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "frikiseries",
+    "name": "FrikiSeries",
+    "category": "movies-series",
+    "description": "Series retro, anime y caricaturas",
+    "version": "1.0.0",
+    "author": "Doyrd",
+    "file": "providers/movies-series/frikiseries.js",
+    "logo": "assets/logos/frikiseries.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "unlimplay",
+    "name": "UnlimPlay",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino, Castellano y Subtitulado desde UnlimPlay.",
+    "version": "2.0.0",
+    "author": "Doyrd",
+    "file": "providers/movies-series/unlimplay.js",
+    "logo": "assets/logos/unlimplay.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "animeav1",
+    "name": "AnimeAV1",
+    "category": "anime",
+    "description": "Anime subtitulado y doblado desde AnimeAV1.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/anime/animeav1.js",
+    "logo": "assets/logos/animeav1.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "animejl",
+    "name": "AnimeJL",
+    "category": "anime",
+    "description": "Anime en Latino desde AnimeJL (anime-jl.net). Aviso: el sitio original usa Cloudflare, puede fallar si el bloqueo esta activo.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/anime/animejl.js",
+    "logo": "assets/logos/animejl.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "monoschinos",
+    "name": "Monoschinos",
+    "category": "anime",
+    "description": "Anime subtitulado desde Monoschinos.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/anime/monoschinos.js",
+    "logo": "assets/logos/monoschinos.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "tioanime",
+    "name": "TioAnime",
+    "category": "anime",
+    "description": "Anime subtitulado desde TioAnime.",
+    "version": "2.6.10",
+    "author": "Doyrd",
+    "file": "providers/anime/tioanime.js",
+    "logo": "assets/logos/tioanime.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "henaojara",
+    "name": "Henaojara",
+    "category": "anime",
+    "description": "Anime en Latino, Castellano y Subtitulado desde Henaojara.",
+    "version": "1.1.10",
+    "author": "Doyrd",
+    "file": "providers/anime/henaojara.js",
+    "logo": "assets/logos/henaojara.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "mundodonghua",
+    "name": "MundoDonghua",
+    "category": "donghua",
+    "description": "Donghuas (animacion china) en Español desde MundoDonghua.",
+    "version": "2.7.10",
+    "author": "Doyrd",
+    "file": "providers/donghua/mundodonghua.js",
+    "logo": "assets/logos/mundodonghua.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "donghualife",
+    "name": "DonghuaLife",
+    "category": "donghua",
+    "description": "Donghuas subtitulados al espanol desde DonghuaLife (solo capitulos gratuitos, sin VIP).",
+    "version": "1.0.5",
+    "author": "Doyrd",
+    "file": "providers/donghua/donghualife.js",
+    "logo": "assets/logos/donghualife.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "areadocumental",
+    "name": "Areadocumental",
+    "category": "movies-series",
+    "description": "areadocumental proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/areadocumental.js",
+    "logo": "assets/logos/areadocumental.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "areshd",
+    "name": "Areshd",
+    "category": "movies-series",
+    "description": "areshd proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/areshd.js",
+    "logo": "assets/logos/areshd.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "cinehdplus",
+    "name": "Cinehdplus",
+    "category": "movies-series",
+    "description": "cinehdplus proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/cinehdplus.js",
+    "logo": "assets/logos/cinehdplus.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "danimados",
+    "name": "Danimados",
+    "category": "anime",
+    "description": "danimados proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/anime/danimados.js",
+    "logo": "assets/logos/danimados.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "detodopeliculas",
+    "name": "DeTodoPeliculas",
+    "category": "movies-series",
+    "description": "Peliculas y series en Latino desde DeTodoPeliculas.",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/detodopeliculas.js",
+    "logo": "assets/logos/detodopeliculas.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "documaniatv",
+    "name": "Documaniatv",
+    "category": "movies-series",
+    "description": "documaniatv proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/documaniatv.js",
+    "logo": "assets/logos/documaniatv.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "doramasflix",
+    "name": "Doramasflix",
+    "category": "movies-series",
+    "description": "doramasflix proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/doramasflix.js",
+    "logo": "assets/logos/doramasflix.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "doramasyt",
+    "name": "Doramasyt",
+    "category": "movies-series",
+    "description": "doramasyt proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/doramasyt.js",
+    "logo": "assets/logos/doramasyt.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "embed69",
+    "name": "Embed69",
+    "category": "movies-series",
+    "description": "embed69 proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/embed69.js",
+    "logo": "assets/logos/embed69.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "fuegocine",
+    "name": "Fuegocine",
+    "category": "movies-series",
+    "description": "fuegocine proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/fuegocine.js",
+    "logo": "assets/logos/fuegocine.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "jkanime",
+    "name": "Jkanime",
+    "category": "anime",
+    "description": "jkanime proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/anime/jkanime.js",
+    "logo": "assets/logos/jkanime.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "katanime",
+    "name": "Katanime",
+    "category": "anime",
+    "description": "katanime proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/anime/katanime.js",
+    "logo": "assets/logos/katanime.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "lacartoons",
+    "name": "Lacartoons",
+    "category": "movies-series",
+    "description": "lacartoons proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/lacartoons.js",
+    "logo": "assets/logos/lacartoons.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "latanime",
+    "name": "Latanime",
+    "category": "anime",
+    "description": "latanime proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/anime/latanime.js",
+    "logo": "assets/logos/latanime.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "moviebox",
+    "name": "MovieBox",
+    "category": "movies-series",
+    "description": "MovieBox: peliculas y series con multiples fuentes (DASH + MP4).",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/moviebox.js",
+    "logo": "assets/logos/moviebox.svg",
+    "logoRemote": null,
+    "languages": [
+      "en",
+      "es"
+    ],
+    "formats": [
+      "mp4",
+      "mpd"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "pelisgo",
+    "name": "Pelisgo",
+    "category": "movies-series",
+    "description": "pelisgo proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/pelisgo.js",
+    "logo": "assets/logos/pelisgo.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "rcn",
+    "name": "Rcn",
+    "category": "movies-series",
+    "description": "rcn proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/rcn.js",
+    "logo": "assets/logos/rcn.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  },
+  {
+    "id": "sololatino",
+    "name": "Sololatino",
+    "category": "movies-series",
+    "description": "sololatino proveedor latino",
+    "version": "1.0.0",
+    "author": "Comunidad Addon Latam",
+    "file": "providers/movies-series/sololatino.js",
+    "logo": "assets/logos/sololatino.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": null,
+    "enabled": true
+  }
 ]

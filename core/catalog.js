@@ -72,7 +72,26 @@ const CATALOGS = {
   jincho_heman: { type: 'series', tmdb: 'tv', name: 'JINCHO · He-Man y los Amos del Universo', query: 'He-Man and the Masters of the Universe' },
   jincho_dragon_ball: { type: 'series', tmdb: 'tv', name: 'JINCHO · Dragon Ball', query: 'Dragon Ball' },
   jincho_chavo: { type: 'series', tmdb: 'tv', name: 'JINCHO · El Chavo del Ocho', query: 'El Chavo del Ocho' },
-  jincho_chapulin: { type: 'series', tmdb: 'tv', name: 'JINCHO · El Chapulín Colorado', query: 'El Chapulín Colorado' }
+  jincho_chapulin: { type: 'series', tmdb: 'tv', name: 'JINCHO · El Chapulín Colorado', query: 'El Chapulín Colorado' },
+  jincho_netflix_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Netflix (películas)', discover: 'with_watch_providers=8&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_netflix_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Netflix (series)', discover: 'with_watch_providers=8&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_disney_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Disney+ (películas)', discover: 'with_watch_providers=337&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_disney_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Disney+ (series)', discover: 'with_watch_providers=337&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_prime_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Prime Video (películas)', discover: 'with_watch_providers=119&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_prime_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Prime Video (series)', discover: 'with_watch_providers=119&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_max_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Max (películas)', discover: 'with_watch_providers=1899&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_max_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Max (series)', discover: 'with_watch_providers=1899&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_paramount_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Paramount+ (películas)', discover: 'with_watch_providers=531&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_paramount_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Paramount+ (series)', discover: 'with_watch_providers=531&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_appletv_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Apple TV+ (películas)', discover: 'with_watch_providers=350&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_appletv_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Apple TV+ (series)', discover: 'with_watch_providers=350&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_vix_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · ViX (películas)', discover: 'with_watch_providers=457&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_vix_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · ViX (series)', discover: 'with_watch_providers=457&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc&vote_count.gte=5&without_genres=10764,10767' },
+  jincho_crunchyroll: { type: 'series', tmdb: 'tv', name: 'JINCHO · Crunchyroll (anime)', discover: 'with_watch_providers=283&watch_region=MX&with_watch_monetization_types=flatrate&sort_by=popularity.desc' },
+  jincho_cine_latinoamericano: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Cine latinoamericano', discover: 'with_origin_country=AR|CO|CL|PE|VE|EC|UY|PY|BO&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_latinoamericanas: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series latinoamericanas', discover: 'with_origin_country=AR|CO|CL|PE|VE|EC|UY|PY|BO&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_documentales: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Documentales', discover: 'with_genres=99&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_documentales_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Documentales (series)', discover: 'with_genres=99&sort_by=popularity.desc&vote_count.gte=10' }
 };
 
 function catalogDefinitions() {

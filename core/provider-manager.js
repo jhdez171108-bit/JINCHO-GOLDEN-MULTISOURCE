@@ -7,6 +7,7 @@ const { TtlCache } = require('./cache');
 const { normalizeStream } = require('./result-normalizer');
 const { filterAndSort } = require('./language-filter');
 const { dedupe } = require('./deduplicator');
+const { probeRoku, applyProbe } = require('./roku-validator');
 
 const ROOT = path.join(__dirname, '..');
 const Module = require('module');
@@ -95,7 +96,7 @@ async function search(req) {
     season: r.season != null && r.season !== '' ? Number(r.season) : null,
     episode: r.episode != null && r.episode !== '' ? Number(r.episode) : null
   };
-  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 9000);
+  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 8000);
   const concurrency = Math.max(1, Math.min(16, Number(r.concurrency || process.env.PROVIDER_CONCURRENCY || 16)));
   const useCache = r.useCache !== false;
   const selected = selectProviders({ type, enabled: r.enabled, category: r.category, categories: r.categories });
@@ -159,9 +160,27 @@ async function search(req) {
   const langResult = filterAndSort(ded.streams, { allowOther: r.allowOther !== false });
   report.filteredOut = langResult.filteredOut;
   const finalStreams = langResult.streams.slice().sort(compareStreams);
+  let delivered = finalStreams;
+  if (r.verify !== false && delivered.length) {
+    const limit = Math.min(delivered.length, Number(r.verifyLimit || 16));
+    const vTimeout = Number(r.verifyTimeoutMs || 3500);
+    await Promise.all(delivered.slice(0, limit).map(async (s) => {
+      const headers = s._jincho && s._jincho.roku ? s._jincho.roku.headers : {};
+      const probe = await probeRoku(s.url, headers, vTimeout);
+      applyProbe(s, probe);
+    }));
+    delivered.sort(compareStreams);
+  }
+  if (r.rokuOnly !== false) {
+    delivered = delivered.filter((s) => s._jincho && s._jincho.roku && (s._jincho.roku.class === 'A' || s._jincho.roku.class === 'B'));
+  }
+  const classes = {};
+  for (const s of delivered) { const k = s._jincho.roku.class; classes[k] = (classes[k] || 0) + 1; }
+  report.classes = classes;
+  report.streams = delivered.length;
   report.ms = Date.now() - started;
   report.providers.sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
-  return { streams: finalStreams, report };
+  return { streams: delivered, report };
 }
 
 function compareStreams(a, b) {

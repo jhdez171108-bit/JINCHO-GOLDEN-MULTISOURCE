@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -823,6 +823,310 @@
           "isRequired": false
         }
       ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_netflix_peliculas",
+      "name": "JINCHO · Netflix (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_netflix_series",
+      "name": "JINCHO · Netflix (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_disney_peliculas",
+      "name": "JINCHO · Disney+ (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_disney_series",
+      "name": "JINCHO · Disney+ (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_prime_peliculas",
+      "name": "JINCHO · Prime Video (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_prime_series",
+      "name": "JINCHO · Prime Video (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_max_peliculas",
+      "name": "JINCHO · Max (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_max_series",
+      "name": "JINCHO · Max (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_paramount_peliculas",
+      "name": "JINCHO · Paramount+ (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_paramount_series",
+      "name": "JINCHO · Paramount+ (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_appletv_peliculas",
+      "name": "JINCHO · Apple TV+ (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_appletv_series",
+      "name": "JINCHO · Apple TV+ (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_vix_peliculas",
+      "name": "JINCHO · ViX (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_vix_series",
+      "name": "JINCHO · ViX (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_crunchyroll",
+      "name": "JINCHO · Crunchyroll (anime)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_cine_latinoamericano",
+      "name": "JINCHO · Cine latinoamericano",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_latinoamericanas",
+      "name": "JINCHO · Series latinoamericanas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_documentales",
+      "name": "JINCHO · Documentales",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_documentales_series",
+      "name": "JINCHO · Documentales (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
     }
   ],
   "behaviorHints": {
@@ -880,7 +1184,21 @@
         "vidbolt",
         "vidnest",
         "frikiseries",
-        "unlimplay"
+        "unlimplay",
+        "areadocumental",
+        "areshd",
+        "cinehdplus",
+        "detodopeliculas",
+        "documaniatv",
+        "doramasflix",
+        "doramasyt",
+        "embed69",
+        "fuegocine",
+        "lacartoons",
+        "moviebox",
+        "pelisgo",
+        "rcn",
+        "sololatino"
       ]
     },
     {
@@ -891,7 +1209,11 @@
         "animejl",
         "monoschinos",
         "tioanime",
-        "henaojara"
+        "henaojara",
+        "danimados",
+        "jkanime",
+        "katanime",
+        "latanime"
       ]
     },
     {
@@ -1575,6 +1897,388 @@
       "file": "providers/donghua/donghualife.js",
       "path": "/providers/donghua/donghualife.js",
       "logo": "/assets/logos/donghualife.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "areadocumental",
+      "name": "Areadocumental",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "areadocumental proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/areadocumental.js",
+      "path": "/providers/movies-series/areadocumental.js",
+      "logo": "/assets/logos/areadocumental.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "areshd",
+      "name": "Areshd",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "areshd proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/areshd.js",
+      "path": "/providers/movies-series/areshd.js",
+      "logo": "/assets/logos/areshd.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinehdplus",
+      "name": "Cinehdplus",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "cinehdplus proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/cinehdplus.js",
+      "path": "/providers/movies-series/cinehdplus.js",
+      "logo": "/assets/logos/cinehdplus.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "danimados",
+      "name": "Danimados",
+      "category": "anime",
+      "categoryLabel": "B. ANIME",
+      "version": "1.0.0",
+      "description": "danimados proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/anime/danimados.js",
+      "path": "/providers/anime/danimados.js",
+      "logo": "/assets/logos/danimados.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "detodopeliculas",
+      "name": "DeTodoPeliculas",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "Peliculas y series en Latino desde DeTodoPeliculas.",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/detodopeliculas.js",
+      "path": "/providers/movies-series/detodopeliculas.js",
+      "logo": "/assets/logos/detodopeliculas.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "documaniatv",
+      "name": "Documaniatv",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "documaniatv proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/documaniatv.js",
+      "path": "/providers/movies-series/documaniatv.js",
+      "logo": "/assets/logos/documaniatv.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "doramasflix",
+      "name": "Doramasflix",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "doramasflix proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/doramasflix.js",
+      "path": "/providers/movies-series/doramasflix.js",
+      "logo": "/assets/logos/doramasflix.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "doramasyt",
+      "name": "Doramasyt",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "doramasyt proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/doramasyt.js",
+      "path": "/providers/movies-series/doramasyt.js",
+      "logo": "/assets/logos/doramasyt.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "embed69",
+      "name": "Embed69",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "embed69 proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/embed69.js",
+      "path": "/providers/movies-series/embed69.js",
+      "logo": "/assets/logos/embed69.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "fuegocine",
+      "name": "Fuegocine",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "fuegocine proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/fuegocine.js",
+      "path": "/providers/movies-series/fuegocine.js",
+      "logo": "/assets/logos/fuegocine.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "jkanime",
+      "name": "Jkanime",
+      "category": "anime",
+      "categoryLabel": "B. ANIME",
+      "version": "1.0.0",
+      "description": "jkanime proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/anime/jkanime.js",
+      "path": "/providers/anime/jkanime.js",
+      "logo": "/assets/logos/jkanime.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katanime",
+      "name": "Katanime",
+      "category": "anime",
+      "categoryLabel": "B. ANIME",
+      "version": "1.0.0",
+      "description": "katanime proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/anime/katanime.js",
+      "path": "/providers/anime/katanime.js",
+      "logo": "/assets/logos/katanime.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "lacartoons",
+      "name": "Lacartoons",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "lacartoons proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/lacartoons.js",
+      "path": "/providers/movies-series/lacartoons.js",
+      "logo": "/assets/logos/lacartoons.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "latanime",
+      "name": "Latanime",
+      "category": "anime",
+      "categoryLabel": "B. ANIME",
+      "version": "1.0.0",
+      "description": "latanime proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/anime/latanime.js",
+      "path": "/providers/anime/latanime.js",
+      "logo": "/assets/logos/latanime.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "moviebox",
+      "name": "MovieBox",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "MovieBox: peliculas y series con multiples fuentes (DASH + MP4).",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/moviebox.js",
+      "path": "/providers/movies-series/moviebox.js",
+      "logo": "/assets/logos/moviebox.svg",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "formats": [
+        "mp4",
+        "mpd"
+      ],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "pelisgo",
+      "name": "Pelisgo",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "pelisgo proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/pelisgo.js",
+      "path": "/providers/movies-series/pelisgo.js",
+      "logo": "/assets/logos/pelisgo.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rcn",
+      "name": "Rcn",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "rcn proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/rcn.js",
+      "path": "/providers/movies-series/rcn.js",
+      "logo": "/assets/logos/rcn.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "sololatino",
+      "name": "Sololatino",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "sololatino proveedor latino",
+      "author": "Comunidad Addon Latam",
+      "file": "providers/movies-series/sololatino.js",
+      "path": "/providers/movies-series/sololatino.js",
+      "logo": "/assets/logos/sololatino.svg",
       "languages": [
         "es"
       ],
