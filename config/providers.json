@@ -1145,5 +1145,29 @@
     ],
     "homepage": null,
     "enabled": true
+  },
+  {
+    "id": "cineflix",
+    "name": "CineFlix",
+    "category": "movies-series",
+    "description": "CineFlix (cineflix.click): sugerencias por TMDB y /api/reproducir. Fuentes pendientes de Cloudflare Turnstile.",
+    "version": "1.0.0",
+    "author": "JINCHO",
+    "file": "providers/movies-series/cineflix.js",
+    "logo": "assets/logos/cineflix.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "hls",
+      "mp4"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": "https://cineflix.click",
+    "enabled": false
   }
 ]

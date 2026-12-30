@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -1127,6 +1127,38 @@
           "isRequired": false
         }
       ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_latam_peliculas",
+      "name": "JINCHO · Latam Stream (películas)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_latam_series",
+      "name": "JINCHO · Latam Stream (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
     }
   ],
   "behaviorHints": {
@@ -1201,7 +1233,8 @@
         "sololatino",
         "xupalace",
         "gnulahd",
-        "pelis182"
+        "pelis182",
+        "cineflix"
       ]
     },
     {
@@ -2376,6 +2409,30 @@
         "tv"
       ],
       "enabled": true
+    },
+    {
+      "id": "cineflix",
+      "name": "CineFlix",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "1.0.0",
+      "description": "CineFlix (cineflix.click): sugerencias por TMDB y /api/reproducir. Fuentes pendientes de Cloudflare Turnstile.",
+      "author": "JINCHO",
+      "file": "providers/movies-series/cineflix.js",
+      "path": "/providers/movies-series/cineflix.js",
+      "logo": "/assets/logos/cineflix.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [
+        "hls",
+        "mp4"
+      ],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": false
     }
   ],
   "languages": [

@@ -2,7 +2,7 @@
 
 // Catalogos y metadatos del addon. Los catalogos se alimentan de TMDB (clave publica compartida con
 // los scrapers) y los streams se resuelven con core/provider-manager usando el id tmdb:<id>.
-const { tmdbFetch } = require('./tmdb');
+const { tmdbFetch, resolveTmdb } = require('./tmdb');
 const { TtlCache } = require('./cache');
 
 const IMG = 'https://image.tmdb.org/t/p';
@@ -91,8 +91,31 @@ const CATALOGS = {
   jincho_cine_latinoamericano: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Cine latinoamericano', discover: 'with_origin_country=AR|CO|CL|PE|VE|EC|UY|PY|BO&sort_by=popularity.desc&vote_count.gte=10' },
   jincho_series_latinoamericanas: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series latinoamericanas', discover: 'with_origin_country=AR|CO|CL|PE|VE|EC|UY|PY|BO&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=5' },
   jincho_documentales: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Documentales', discover: 'with_genres=99&sort_by=popularity.desc&vote_count.gte=20' },
-  jincho_documentales_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Documentales (series)', discover: 'with_genres=99&sort_by=popularity.desc&vote_count.gte=10' }
+  jincho_documentales_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Documentales (series)', discover: 'with_genres=99&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_latam_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Latam Stream (películas)', source: 'latam' },
+  jincho_latam_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Latam Stream (series)', source: 'latam' }
 };
+
+const LATAM_URL = process.env.LATAM_CATALOG_URL || 'https://latam-stream.onrender.com/catalogo.json';
+let latamCache = null;
+async function latamTitles() {
+  if (latamCache && latamCache.expires > Date.now()) return latamCache.titulos;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(LATAM_URL, { headers: { Accept: 'application/json', 'User-Agent': 'JinchoGoldenMultisource/1.0' }, signal: ctrl.signal });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const titulos = Array.isArray(json.titulos) ? json.titulos : [];
+    latamCache = { expires: Date.now() + 6 * 3600 * 1000, titulos };
+    return titulos;
+  } catch (e) { return []; } finally { clearTimeout(timer); }
+}
+function latamPreview(type, t) {
+  const poster = t.poster ? (String(t.poster).startsWith('http') ? t.poster : IMG + '/w500' + t.poster) : undefined;
+  const back = t.fondo ? (String(t.fondo).startsWith('http') ? t.fondo : IMG + '/w780' + t.fondo) : undefined;
+  return strip({ id: String(t.id), type, name: t.titulo || t.original, poster, background: back, description: t.sinopsis || undefined, releaseInfo: t.anio ? String(t.anio) : undefined, imdbRating: t.rating ? String(t.rating) : undefined });
+}
 
 function catalogDefinitions() {
   const extraBase = [{ name: 'search', isRequired: false }, { name: 'skip', isRequired: false }];
@@ -133,6 +156,13 @@ async function getCatalog(type, id, extra) {
   const def = CATALOGS[id];
   if (!def || def.type !== type) return [];
   const e = extra || {};
+  if (def.source === 'latam') {
+    const todos = await latamTitles();
+    let lista = todos.filter((t) => t && (t.tipo === type || (type === 'series' && t.tipo === 'tv')));
+    if (e.search) { const q = String(e.search).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); lista = lista.filter((t) => String(t.titulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) || String(t.original || '').toLowerCase().includes(q)); }
+    const skip = Math.max(0, Number(e.skip) || 0);
+    return lista.slice(skip, skip + 20).map((t) => latamPreview(type, t));
+  }
   const skip = Math.max(0, Number(e.skip) || 0);
   const page = Math.floor(skip / 20) + 1;
   const lang = 'language=es-MX';
@@ -186,13 +216,16 @@ async function getEpisodes(metaId, tmdbId, detail) {
 }
 
 async function getMeta(type, id) {
-  const tmdbId = parseTmdbId(id);
+  let tmdbId = parseTmdbId(id);
+  if (!tmdbId && /^tt\d+$/i.test(String(id || ''))) {
+    try { const r = await resolveTmdb(String(id), type === 'series' ? 'tv' : 'movie'); if (r && r.tmdbId) tmdbId = r.tmdbId; } catch (e) { /* sin tmdb */ }
+  }
   if (!tmdbId) return null;
   const isTv = type === 'series';
   const key = `meta|${type}|${tmdbId}`;
   return cache.getOrSet(key, async () => {
     const detail = await tmdbFetch(`/${isTv ? 'tv' : 'movie'}/${tmdbId}?language=es-MX&append_to_response=credits,external_ids`);
-    const metaId = String(id).includes(':') ? String(id) : `tmdb:${tmdbId}`;
+    const metaId = (/^tt\d+$/i.test(String(id)) || String(id).includes(':')) ? String(id) : `tmdb:${tmdbId}`;
     const meta = strip({
       id: metaId,
       type,
