@@ -38,13 +38,16 @@ async function warm(level) {
     }
   }
   const seen = new Set();
+  let metaWarmed = 0;
   for (const item of topItems) {
+    if (metaWarmed >= (lvl === 2 ? 12 : 8)) break;
     const key = item.type + '|' + item.id;
     if (seen.has(key)) continue;
     seen.add(key);
     try {
       const meta = await catalog.getMeta(item.type, item.id);
       out.metas.total++;
+      metaWarmed++;
       if (meta) out.metas.ok++; else out.metas.failed++;
     } catch (err) {
       out.metas.total++;

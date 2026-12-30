@@ -1,13 +1,12 @@
 'use strict';
 
-// Catalogos y metadatos (para que Nuvio/Tavo TV/Stremio muestren contenido dentro del addon).
-// Los datos de catalogo vienen de TMDB (misma clave publica que usan los scrapers); los streams
-// se resuelven con core/provider-manager igual que con IDs IMDb.
+// Catalogos y metadatos del addon. Los catalogos se alimentan de TMDB (clave publica compartida con
+// los scrapers) y los streams se resuelven con core/provider-manager usando el id tmdb:<id>.
 const { tmdbFetch } = require('./tmdb');
 const { TtlCache } = require('./cache');
 
 const IMG = 'https://image.tmdb.org/t/p';
-const cache = new TtlCache({ ttlMs: 30 * 60 * 1000, maxEntries: 400 });
+const cache = new TtlCache({ ttlMs: 30 * 60 * 1000, maxEntries: 800 });
 
 const GENRE_OPTIONS = {
   movie: ['Acción', 'Aventura', 'Animación', 'Comedia', 'Crimen', 'Documental', 'Drama', 'Fantasía', 'Terror', 'Misterio', 'Romance', 'Ciencia ficción', 'Suspenso', 'Guerra', 'Western'],
@@ -23,12 +22,48 @@ for (const [kind, map] of Object.entries(GENRE_IDS)) {
   for (const [name, id] of Object.entries(map)) GENRE_NAMES[kind][id] = name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+// Cada catalogo: type (movie|series), tmdb (movie|tv), name visible, y origen (path, discover o genre).
 const CATALOGS = {
-  jincho_peliculas: { type: 'movie', tmdb: 'movie', kind: 'popular' },
-  jincho_series: { type: 'series', tmdb: 'tv', kind: 'popular' },
-  jincho_anime: { type: 'series', tmdb: 'tv', kind: 'discover', params: 'with_genres=16&with_original_language=ja&sort_by=popularity.desc' },
-  jincho_donghua: { type: 'series', tmdb: 'tv', kind: 'discover', params: 'with_genres=16&with_original_language=zh&sort_by=popularity.desc' }
+  jincho_peliculas: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas populares', path: '/movie/popular', genre: true },
+  jincho_peliculas_tendencias: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas en tendencia', path: '/trending/movie/week' },
+  jincho_peliculas_top: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas mejor valoradas', path: '/movie/top_rated' },
+  jincho_peliculas_estrenos: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas en cartelera', path: '/movie/now_playing' },
+  jincho_peliculas_proximos: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Próximos estrenos', path: '/movie/upcoming' },
+  jincho_peliculas_es: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas en español', discover: 'with_original_language=es&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_peliculas_animacion: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Películas de animación', discover: 'with_genres=16&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_accion: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Acción', discover: 'with_genres=28&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_comedia: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Comedia', discover: 'with_genres=35&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_terror: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Terror', discover: 'with_genres=27&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_drama: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Drama', discover: 'with_genres=18&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_scifi: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Ciencia ficción', discover: 'with_genres=878&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_romance: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Romance', discover: 'with_genres=10749&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_suspenso: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Suspenso', discover: 'with_genres=53&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_peliculas_infantil: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Infantil y familiar', discover: 'with_genres=10751&sort_by=popularity.desc&vote_count.gte=20' },
+  jincho_series: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series populares', path: '/tv/popular', genre: true },
+  jincho_series_tendencias: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series en tendencia', path: '/trending/tv/week' },
+  jincho_series_top: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series mejor valoradas', path: '/tv/top_rated' },
+  jincho_series_hoy: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series en emisión', path: '/tv/on_the_air' },
+  jincho_series_es: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series en español', discover: 'with_original_language=es&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_doramas: { type: 'series', tmdb: 'tv', name: 'JINCHO · Doramas (Corea)', discover: 'with_genres=18&with_original_language=ko&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_anime: { type: 'series', tmdb: 'tv', name: 'JINCHO · Anime', discover: 'with_genres=16&with_original_language=ja&sort_by=popularity.desc' },
+  jincho_donghua: { type: 'series', tmdb: 'tv', name: 'JINCHO · Donghua', discover: 'with_genres=16&with_original_language=zh&without_genres=10762&sort_by=popularity.desc' },
+  jincho_series_animacion: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series de animación', discover: 'with_genres=16&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_accion: { type: 'series', tmdb: 'tv', name: 'JINCHO · Acción y aventura (series)', discover: 'with_genres=10759&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_comedia: { type: 'series', tmdb: 'tv', name: 'JINCHO · Comedia (series)', discover: 'with_genres=35&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_drama: { type: 'series', tmdb: 'tv', name: 'JINCHO · Drama (series)', discover: 'with_genres=18&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_misterio: { type: 'series', tmdb: 'tv', name: 'JINCHO · Misterio (series)', discover: 'with_genres=9648&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_series_scifi: { type: 'series', tmdb: 'tv', name: 'JINCHO · Ciencia ficción y fantasía (series)', discover: 'with_genres=10765&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' }
 };
+
+function catalogDefinitions() {
+  const extraBase = [{ name: 'search', isRequired: false }, { name: 'skip', isRequired: false }];
+  return Object.entries(CATALOGS).map(([id, def]) => {
+    const extra = def.genre
+      ? [{ name: 'genre', isRequired: false, options: GENRE_OPTIONS[def.tmdb] }, ...extraBase]
+      : extraBase;
+    return { type: def.type, id, name: def.name, pageSize: 20, extra };
+  });
+}
 
 function strip(obj) {
   const out = {};
@@ -55,16 +90,6 @@ function toPreview(type, r) {
   });
 }
 
-function catalogDefinitions() {
-  const extraBase = [{ name: 'search', isRequired: false }, { name: 'skip', isRequired: false }];
-  return [
-    { type: 'movie', id: 'jincho_peliculas', name: 'JINCHO · Películas (español)', pageSize: 20, extra: [{ name: 'genre', isRequired: false, options: GENRE_OPTIONS.movie }, ...extraBase] },
-    { type: 'series', id: 'jincho_series', name: 'JINCHO · Series (español)', pageSize: 20, extra: [{ name: 'genre', isRequired: false, options: GENRE_OPTIONS.series }, ...extraBase] },
-    { type: 'series', id: 'jincho_anime', name: 'JINCHO · Anime', pageSize: 20, extra: extraBase },
-    { type: 'series', id: 'jincho_donghua', name: 'JINCHO · Donghua', pageSize: 20, extra: extraBase }
-  ];
-}
-
 async function getCatalog(type, id, extra) {
   const def = CATALOGS[id];
   if (!def || def.type !== type) return [];
@@ -75,13 +100,16 @@ async function getCatalog(type, id, extra) {
   let path;
   if (e.search) {
     path = `/search/${def.tmdb}?query=${encodeURIComponent(e.search)}&${lang}&page=${page}&include_adult=false`;
-  } else if (def.kind === 'discover') {
-    path = `/discover/${def.tmdb}?${def.params}&${lang}&page=${page}`;
+  } else if (def.path) {
+    path = `${def.path}?${lang}&page=${page}`;
+    if (e.genre && def.genre) {
+      const gid = (GENRE_IDS[def.tmdb] || {})[String(e.genre).toLowerCase()];
+      if (gid) path = `/discover/${def.tmdb}?with_genres=${gid}&sort_by=popularity.desc&vote_count.gte=20&${lang}&page=${page}`;
+    }
+  } else if (def.discover) {
+    path = `/discover/${def.tmdb}?${def.discover}&${lang}&page=${page}`;
   } else {
-    const gid = e.genre ? (GENRE_IDS[def.tmdb] || {})[String(e.genre).toLowerCase()] : null;
-    path = gid
-      ? `/discover/${def.tmdb}?with_genres=${gid}&sort_by=popularity.desc&vote_count.gte=20&${lang}&page=${page}`
-      : `/${def.tmdb}/popular?${lang}&page=${page}`;
+    path = `/${def.tmdb}/popular?${lang}&page=${page}`;
   }
   const key = `cat|${type}|${id}|${e.search || ''}|${e.genre || ''}|${page}`;
   return cache.getOrSet(key, async () => {

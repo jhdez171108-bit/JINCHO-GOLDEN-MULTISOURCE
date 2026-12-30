@@ -47,9 +47,10 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(/^\d+\.\d+\.\d+/.test(manifestJson.version), 'version no semver');
     assert(Array.isArray(manifestJson.resources) && manifestJson.resources.includes('stream'), 'resources sin stream');
     assert(manifestJson.resources.includes('catalog') && manifestJson.resources.includes('meta'), 'resources sin catalog/meta');
-    assert(Array.isArray(manifestJson.catalogs) && manifestJson.catalogs.length === 4, 'catalogs != 4');
+    assert(Array.isArray(manifestJson.catalogs) && manifestJson.catalogs.length >= 25, 'catalogs insuficientes: ' + (manifestJson.catalogs && manifestJson.catalogs.length));
     assert(Array.isArray(manifestJson.types) && manifestJson.types.includes('movie') && manifestJson.types.includes('series'), 'types');
     assert(Array.isArray(manifestJson.providers) && manifestJson.providers.length === 32, 'providers != 32');
+    assert(manifestJson.catalogs.filter((c) => c.type === 'movie').length >= 10 && manifestJson.catalogs.filter((c) => c.type === 'series').length >= 10, 'catalogos por tipo insuficientes');
     assert(Array.isArray(manifestJson.categories) && manifestJson.categories.length === 3, 'categories != 3');
     return `${manifestJson.providers.length} proveedores, ${manifestJson.categories.length} categorias, v${manifestJson.version}`;
   });
@@ -280,7 +281,14 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const j = JSON.parse(r.text);
     assert(r.status === 200 && Array.isArray(j.metas) && j.metas.length === 20, 'metas: ' + (j.metas && j.metas.length));
     assert(/^tmdb:\d+$/.test(j.metas[0].id) && j.metas[0].poster && j.metas[0].name, 'meta preview incompleto');
-    return j.metas.length + ' metas, primero: ' + j.metas[0].id + ' ' + j.metas[0].name;
+    const extra = [];
+    for (const p of ['/catalog/movie/jincho_peliculas_tendencias.json', '/catalog/series/jincho_series.json', '/catalog/series/jincho_doramas.json', '/catalog/series/jincho_anime.json', '/catalog/series/jincho_donghua.json', '/catalog/movie/jincho_peliculas_es.json', '/catalog/movie/jincho_peliculas_terror.json']) {
+      const rr = await get(p);
+      const jj = JSON.parse(rr.text);
+      assert(jj.metas.length > 0, 'vacio: ' + p);
+      extra.push(p.split('/').pop().replace('.json', '') + ':' + jj.metas.length);
+    }
+    return j.metas.length + ' metas, primero: ' + j.metas[0].id + ' ' + j.metas[0].name + ' | ' + extra.join(' ');
   });
 
   await check('HTTP', 'GET /catalog/movie/jincho_peliculas/search=matrix.json', async () => {

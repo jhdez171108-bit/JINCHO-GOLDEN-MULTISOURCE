@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -18,7 +18,7 @@
     {
       "type": "movie",
       "id": "jincho_peliculas",
-      "name": "JINCHO · Películas (español)",
+      "name": "JINCHO · Películas populares",
       "pageSize": 20,
       "extra": [
         {
@@ -53,27 +53,319 @@
       ]
     },
     {
+      "type": "movie",
+      "id": "jincho_peliculas_tendencias",
+      "name": "JINCHO · Películas en tendencia",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_top",
+      "name": "JINCHO · Películas mejor valoradas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_estrenos",
+      "name": "JINCHO · Películas en cartelera",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_proximos",
+      "name": "JINCHO · Próximos estrenos",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_es",
+      "name": "JINCHO · Películas en español",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_animacion",
+      "name": "JINCHO · Películas de animación",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_accion",
+      "name": "JINCHO · Acción",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_comedia",
+      "name": "JINCHO · Comedia",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_terror",
+      "name": "JINCHO · Terror",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_drama",
+      "name": "JINCHO · Drama",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_scifi",
+      "name": "JINCHO · Ciencia ficción",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_romance",
+      "name": "JINCHO · Romance",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_suspenso",
+      "name": "JINCHO · Suspenso",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_peliculas_infantil",
+      "name": "JINCHO · Infantil y familiar",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
       "type": "series",
       "id": "jincho_series",
-      "name": "JINCHO · Series (español)",
+      "name": "JINCHO · Series populares",
       "pageSize": 20,
       "extra": [
         {
           "name": "genre",
-          "isRequired": false,
-          "options": [
-            "Acción y aventura",
-            "Animación",
-            "Comedia",
-            "Crimen",
-            "Documental",
-            "Drama",
-            "Ciencia ficción y fantasía",
-            "Misterio",
-            "Romance",
-            "Western"
-          ]
+          "isRequired": false
         },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_tendencias",
+      "name": "JINCHO · Series en tendencia",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_top",
+      "name": "JINCHO · Series mejor valoradas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_hoy",
+      "name": "JINCHO · Series en emisión",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_es",
+      "name": "JINCHO · Series en español",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_doramas",
+      "name": "JINCHO · Doramas (Corea)",
+      "pageSize": 20,
+      "extra": [
         {
           "name": "search",
           "isRequired": false
@@ -104,6 +396,102 @@
       "type": "series",
       "id": "jincho_donghua",
       "name": "JINCHO · Donghua",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_animacion",
+      "name": "JINCHO · Series de animación",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_accion",
+      "name": "JINCHO · Acción y aventura (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_comedia",
+      "name": "JINCHO · Comedia (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_drama",
+      "name": "JINCHO · Drama (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_misterio",
+      "name": "JINCHO · Misterio (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_scifi",
+      "name": "JINCHO · Ciencia ficción y fantasía (series)",
       "pageSize": 20,
       "extra": [
         {
