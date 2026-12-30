@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -492,6 +492,326 @@
       "type": "series",
       "id": "jincho_series_scifi",
       "name": "JINCHO · Ciencia ficción y fantasía (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_cine_mexicano",
+      "name": "JINCHO · Cine mexicano",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_cine_mexicano_comedia",
+      "name": "JINCHO · Comedia mexicana (cine)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "jincho_cine_mexicano_clasico",
+      "name": "JINCHO · Cine mexicano clásico",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_telemundo",
+      "name": "JINCHO · Telemundo",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_televisa",
+      "name": "JINCHO · Televisa / Las Estrellas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_telenovelas",
+      "name": "JINCHO · Telenovelas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_series_mexicanas",
+      "name": "JINCHO · Series mexicanas",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_comedia_mexicana",
+      "name": "JINCHO · Comedia mexicana (series)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_familia_peluche",
+      "name": "JINCHO · La familia P. Luche",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_40_y_20",
+      "name": "JINCHO · 40 y 20",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_sin_senos",
+      "name": "JINCHO · Sin senos sí hay paraíso",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_animacion_retro",
+      "name": "JINCHO · Animación retro (antes de 2000)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_anime_retro",
+      "name": "JINCHO · Anime retro (antes de 2000)",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_thundercats",
+      "name": "JINCHO · ThunderCats",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_tortugas_ninja",
+      "name": "JINCHO · Tortugas Ninja",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_caballeros_zodiaco",
+      "name": "JINCHO · Caballeros del Zodiaco",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_heman",
+      "name": "JINCHO · He-Man y los Amos del Universo",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_dragon_ball",
+      "name": "JINCHO · Dragon Ball",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_chavo",
+      "name": "JINCHO · El Chavo del Ocho",
+      "pageSize": 20,
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "jincho_chapulin",
+      "name": "JINCHO · El Chapulín Colorado",
       "pageSize": 20,
       "extra": [
         {

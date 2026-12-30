@@ -52,7 +52,27 @@ const CATALOGS = {
   jincho_series_comedia: { type: 'series', tmdb: 'tv', name: 'JINCHO · Comedia (series)', discover: 'with_genres=35&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
   jincho_series_drama: { type: 'series', tmdb: 'tv', name: 'JINCHO · Drama (series)', discover: 'with_genres=18&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
   jincho_series_misterio: { type: 'series', tmdb: 'tv', name: 'JINCHO · Misterio (series)', discover: 'with_genres=9648&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
-  jincho_series_scifi: { type: 'series', tmdb: 'tv', name: 'JINCHO · Ciencia ficción y fantasía (series)', discover: 'with_genres=10765&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' }
+  jincho_series_scifi: { type: 'series', tmdb: 'tv', name: 'JINCHO · Ciencia ficción y fantasía (series)', discover: 'with_genres=10765&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_cine_mexicano: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Cine mexicano', discover: 'with_origin_country=MX&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_cine_mexicano_comedia: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Comedia mexicana (cine)', discover: 'with_origin_country=MX&with_genres=35&sort_by=popularity.desc&vote_count.gte=10' },
+  jincho_cine_mexicano_clasico: { type: 'movie', tmdb: 'movie', name: 'JINCHO · Cine mexicano clásico', discover: 'with_origin_country=MX&primary_release_date.lte=1989-12-31&sort_by=vote_count.desc&vote_count.gte=2' },
+  jincho_telemundo: { type: 'series', tmdb: 'tv', name: 'JINCHO · Telemundo', discover: 'with_networks=193&sort_by=popularity.desc' },
+  jincho_televisa: { type: 'series', tmdb: 'tv', name: 'JINCHO · Televisa / Las Estrellas', discover: 'with_networks=487&sort_by=popularity.desc' },
+  jincho_telenovelas: { type: 'series', tmdb: 'tv', name: 'JINCHO · Telenovelas', discover: 'with_genres=18&with_origin_country=MX|CO|VE&without_genres=16,10764,10767&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_series_mexicanas: { type: 'series', tmdb: 'tv', name: 'JINCHO · Series mexicanas', discover: 'with_origin_country=MX&sort_by=popularity.desc&vote_count.gte=5' },
+  jincho_comedia_mexicana: { type: 'series', tmdb: 'tv', name: 'JINCHO · Comedia mexicana (series)', discover: 'with_origin_country=MX&with_genres=35&without_genres=16,10764,10767&sort_by=popularity.desc' },
+  jincho_familia_peluche: { type: 'series', tmdb: 'tv', name: 'JINCHO · La familia P. Luche', query: 'La familia P. Luche' },
+  jincho_40_y_20: { type: 'series', tmdb: 'tv', name: 'JINCHO · 40 y 20', query: '40 y 20' },
+  jincho_sin_senos: { type: 'series', tmdb: 'tv', name: 'JINCHO · Sin senos sí hay paraíso', query: 'Sin senos sí hay paraíso' },
+  jincho_animacion_retro: { type: 'series', tmdb: 'tv', name: 'JINCHO · Animación retro (antes de 2000)', discover: 'with_genres=16&first_air_date.lte=1999-12-31&sort_by=popularity.desc&vote_count.gte=30' },
+  jincho_anime_retro: { type: 'series', tmdb: 'tv', name: 'JINCHO · Anime retro (antes de 2000)', discover: 'with_genres=16&with_original_language=ja&first_air_date.lte=1999-12-31&sort_by=popularity.desc&vote_count.gte=30' },
+  jincho_thundercats: { type: 'series', tmdb: 'tv', name: 'JINCHO · ThunderCats', query: 'ThunderCats' },
+  jincho_tortugas_ninja: { type: 'series', tmdb: 'tv', name: 'JINCHO · Tortugas Ninja', query: 'Teenage Mutant Ninja Turtles' },
+  jincho_caballeros_zodiaco: { type: 'series', tmdb: 'tv', name: 'JINCHO · Caballeros del Zodiaco', query: 'Saint Seiya' },
+  jincho_heman: { type: 'series', tmdb: 'tv', name: 'JINCHO · He-Man y los Amos del Universo', query: 'He-Man and the Masters of the Universe' },
+  jincho_dragon_ball: { type: 'series', tmdb: 'tv', name: 'JINCHO · Dragon Ball', query: 'Dragon Ball' },
+  jincho_chavo: { type: 'series', tmdb: 'tv', name: 'JINCHO · El Chavo del Ocho', query: 'El Chavo del Ocho' },
+  jincho_chapulin: { type: 'series', tmdb: 'tv', name: 'JINCHO · El Chapulín Colorado', query: 'El Chapulín Colorado' }
 };
 
 function catalogDefinitions() {
@@ -98,8 +118,9 @@ async function getCatalog(type, id, extra) {
   const page = Math.floor(skip / 20) + 1;
   const lang = 'language=es-MX';
   let path;
-  if (e.search) {
-    path = `/search/${def.tmdb}?query=${encodeURIComponent(e.search)}&${lang}&page=${page}&include_adult=false`;
+  const fixedQuery = e.search || def.query;
+  if (fixedQuery) {
+    path = `/search/${def.tmdb}?query=${encodeURIComponent(fixedQuery)}&${lang}&page=${page}&include_adult=false`;
   } else if (def.path) {
     path = `${def.path}?${lang}&page=${page}`;
     if (e.genre && def.genre) {
@@ -111,7 +132,7 @@ async function getCatalog(type, id, extra) {
   } else {
     path = `/${def.tmdb}/popular?${lang}&page=${page}`;
   }
-  const key = `cat|${type}|${id}|${e.search || ''}|${e.genre || ''}|${page}`;
+  const key = `cat|${type}|${id}|${e.search || def.query || ''}|${e.genre || ''}|${page}`;
   return cache.getOrSet(key, async () => {
     const json = await tmdbFetch(path);
     return (json.results || []).map((r) => toPreview(type, r));
