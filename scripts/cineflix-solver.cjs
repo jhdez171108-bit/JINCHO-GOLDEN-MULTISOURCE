@@ -11,7 +11,8 @@ const path = require('path');
 
 let puppeteer;
 try { puppeteer = require('puppeteer-core'); } catch (e) { console.error('Error puppeteer-core:', e && e.message); process.exit(1); }
-const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const fsMod = require('fs');
+const CHROME = process.env.CHROME_PATH || (fsMod.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : (fsMod.existsSync('/usr/bin/google-chrome-stable') ? '/usr/bin/google-chrome-stable' : 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'));
 const PORT = Number(process.env.SOLVER_PORT || 8795);
 const HEADLESS = String(process.env.SOLVER_HEADLESS || '') === '1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -89,6 +90,21 @@ async function resolve(type, id, season, episode) {
   }
 }
 
+async function cliOnce() {
+  const type = process.argv[3] === 'tv' ? 'tv' : 'movie';
+  const id = String(process.argv[4] || '').replace(/[^0-9]/g, '');
+  const season = Number(process.argv[5]) || 1;
+  const episode = Number(process.argv[6]) || 1;
+  try {
+    const streams = await resolve(type, id, season, episode);
+    console.log('CINEFLIX_JSON:' + JSON.stringify({ streams }));
+  } catch (e) {
+    console.log('CINEFLIX_JSON:' + JSON.stringify({ streams: [], error: String(e && e.message ? e.message : e) }));
+  }
+  try { const b = await getBrowser(); await b.close(); } catch (e) {}
+  process.exit(0);
+}
+if (process.argv[2] === '--once') { cliOnce(); } else {
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const type = u.searchParams.get('type') === 'tv' ? 'tv' : 'movie';
@@ -106,3 +122,4 @@ http.createServer(async (req, res) => {
     res.end(JSON.stringify({ error: String(e && e.message ? e.message : e), streams: [] }));
   }
 }).listen(PORT, () => console.log('[cineflix-solver] http://localhost:' + PORT));
+}

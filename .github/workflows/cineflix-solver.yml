@@ -1,0 +1,31 @@
+name: CineFlix Solver
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "movie o tv"
+        default: "movie"
+      id:
+        description: "TMDB id"
+        required: true
+      season:
+        description: "temporada"
+        default: "1"
+      episode:
+        description: "episodio"
+        default: "1"
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar puppeteer-core
+        run: npm i puppeteer-core --no-audit --no-fund
+      - name: Resolver con Chrome + Xvfb
+        run: xvfb-run -a --server-args="-screen 0 1100x800x24" node scripts/cineflix-solver.cjs --once "${{ inputs.type }}" "${{ inputs.id }}" "${{ inputs.season }}" "${{ inputs.episode }}"
