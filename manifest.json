@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
