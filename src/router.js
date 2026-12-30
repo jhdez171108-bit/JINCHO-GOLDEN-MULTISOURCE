@@ -98,7 +98,7 @@ async function handle(request) {
   if (rest === '/manifest.json') {
     const cfg = cfgSegment ? addon.decodeConfig(cfgSegment) : addon.normalizeConfig({});
     const manifest = addon.buildManifest(baseUrl, cfg);
-    return send(200, manifest, null, { 'Cache-Control': 'public, max-age=300' });
+    return send(200, manifest, null, { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400' });
   }
 
   if (rest.startsWith('/catalog/')) {
@@ -116,7 +116,7 @@ async function handle(request) {
     for (const [k, v] of query.entries()) extra[k] = v;
     try {
       const metas = await catalog.getCatalog(type, catalogId, extra);
-      return send(200, { metas }, null, { 'Cache-Control': 'public, max-age=300' });
+      return send(200, { metas }, null, { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400' });
     } catch (err) {
       return send(200, { metas: [], report: { error: String(err && err.message ? err.message : err) } });
     }
@@ -129,7 +129,7 @@ async function handle(request) {
     const metaId = decodeURIComponent(m[2]);
     try {
       const meta = await catalog.getMeta(type, metaId);
-      return send(200, { meta }, null, { 'Cache-Control': 'public, max-age=300' });
+      return send(200, { meta }, null, { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=86400' });
     } catch (err) {
       return send(200, { meta: null, report: { error: String(err && err.message ? err.message : err) } });
     }
@@ -145,14 +145,15 @@ async function handle(request) {
       const result = await addon.handleStream({ type, id, config: cfg });
       const payload = { streams: result.streams.map(addon.publicStream) };
       if (query.get('debug') === '1') payload.report = result.report;
-      return send(200, payload, null, { 'Cache-Control': 'no-store' });
+      const cacheHeader = query.get('debug') === '1' ? 'no-store' : 'public, s-maxage=180, stale-while-revalidate=600';
+      return send(200, payload, null, { 'Cache-Control': cacheHeader });
     } catch (err) {
       return send(200, { streams: [], report: { error: String(err && err.message ? err.message : err) } }, null, { 'Cache-Control': 'no-store' });
     }
   }
 
   if (pathname.startsWith('/assets/') || pathname.startsWith('/providers/') || pathname.startsWith('/docs/')) {
-    const file = serveFile(pathname.slice(1), pathname.startsWith('/assets/') ? 86400 : 300);
+    const file = serveFile(pathname.slice(1), pathname.startsWith('/assets/') ? 604800 : 300);
     if (file) return file;
   }
 

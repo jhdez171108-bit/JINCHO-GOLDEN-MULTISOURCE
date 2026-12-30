@@ -1,6 +1,6 @@
 # Reporte de pruebas — JINCHO GOLDEN MULTISOURCE
 
-- Fecha (UTC): 2026-12-30T18:33:47.007Z
+- Fecha (UTC): 2026-12-30T18:40:50.326Z
 - Entorno: Node v26.15.1 en win32
 - Resultado global: **TODO OK** (27/27)
 
@@ -17,10 +17,10 @@
 | Roku | clasificacion A/B/C/D/E por formato | OK | 12 casos verificados |
 | Errores | un proveedor que lanza excepcion no interrumpe a los demas | OK | excepcion y timeout aislados; proveedor sano respondio |
 | Errores | safeRun captura errores sincronos y asincronos | OK | ok |
-| En vivo | Pelicula: Fight Club (TMDB 550) | OK | 18 streams en 9881 ms \| con resultados: vidbolt:5, cuevana:4, gnula:4, pelishax:2, allcalidad:1, allpeliculasse:1, cinecalidad:1, hackstore:1, lamovie:1, pelispanda:1 \| Roku: {"B":8,"E":3,"C":7} |
-| En vivo | Serie: Breaking Bad T1E1 (TMDB 1396) | OK | 20 streams en 10672 ms \| con resultados: vidbolt:5, pelispedia:3, seriesflix:3, allcalidad:1, allpeliculasse:1, cinecalidad:1, cuevana:1, gnula:1, hackstore:1, lamovie:1, pelishax:1, pelispanda:1 \| Roku: {"B":11,"C":9} |
-| En vivo | Anime: Attack on Titan T1E1 (TMDB 1429) | OK | 32 streams en 12293 ms \| con resultados: animeav1:11, monoschinos:8, henaojara:5, animejl:3, vidbolt:3, tioanime:2, allcalidad:1, cuevana:1, gnula:1, lamovie:1, pelishax:1 \| Roku: {"B":15,"E":3,"C":14} |
-| En vivo | Donghua: Perfect World T1E1 (TMDB 7120) | OK | 5 streams en 10790 ms \| con resultados: mundodonghua:3, donghualife:1, vidbolt:1 \| Roku: {"B":3,"E":1,"C":1} |
+| En vivo | Pelicula: Fight Club (TMDB 550) | OK | 17 streams en 27012 ms \| con resultados: vidbolt:5, cuevana:4, gnula:4, pelishax:2, allcalidad:1, allpeliculasse:1, hackstore:1, lamovie:1, pelispanda:1 \| Roku: {"B":8,"E":3,"C":6} |
+| En vivo | Serie: Breaking Bad T1E1 (TMDB 1396) | OK | 20 streams en 11467 ms \| con resultados: vidbolt:5, pelispedia:3, seriesflix:3, allcalidad:1, allpeliculasse:1, cinecalidad:1, cuevana:1, gnula:1, hackstore:1, lamovie:1, pelishax:1, pelispanda:1 \| Roku: {"B":11,"C":9} |
+| En vivo | Anime: Attack on Titan T1E1 (TMDB 1429) | OK | 32 streams en 12886 ms \| con resultados: animeav1:11, monoschinos:8, henaojara:5, animejl:3, vidbolt:3, tioanime:2, allcalidad:1, cuevana:1, gnula:1, lamovie:1, pelishax:1 \| Roku: {"B":15,"E":3,"C":14} |
+| En vivo | Donghua: Perfect World T1E1 (TMDB 7120) | OK | 5 streams en 10514 ms \| con resultados: mundodonghua:3, donghualife:1, vidbolt:1 \| Roku: {"B":3,"E":1,"C":1} |
 | En vivo | filtrado de espanol latino (allowOther=false) | OK | 15 streams, idiomas: latino, desconocido, castellano, subtitulado |
 | HTTP | GET /manifest.json | OK | 200, 32 proveedores |
 | HTTP | GET /configure (UI de administracion) | OK | 200, HTML 22106 bytes |
@@ -40,155 +40,155 @@
 
 ### Pelicula: Fight Club (TMDB 550)
 
-Total: 18 streams · duplicados eliminados: 3 · tiempo: 9881 ms
+Total: 17 streams · duplicados eliminados: 3 · tiempo: 27012 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| vidbolt | OK | 5 | 959 |  |
-| cuevana | OK | 4 | 8255 |  |
-| gnula | OK | 4 | 7195 |  |
-| pelishax | OK | 2 | 3376 |  |
-| allcalidad | OK | 1 | 2273 |  |
-| allpeliculasse | OK | 1 | 1525 |  |
-| cinecalidad | OK | 1 | 9876 |  |
-| hackstore | OK | 1 | 2092 |  |
-| lamovie | OK | 1 | 2841 |  |
-| pelispanda | OK | 1 | 1418 |  |
-| animeav1 | OK | 0 | 971 |  |
-| animejl | OK | 0 | 1617 |  |
-| donghualife | OK | 0 | 1006 |  |
-| entrepeliculasyseries | OK | 0 | 1578 |  |
-| frikiseries | OK | 0 | 949 |  |
-| henaojara | OK | 0 | 900 |  |
-| homecine | OK | 0 | 2709 |  |
-| monoschinos | OK | 0 | 888 |  |
-| peliculasflix | OK | 0 | 2241 |  |
-| peliserieshoy | OK | 0 | 856 |  |
-| pelispedia | OK | 0 | 2413 |  |
-| pelisplus | OK | 0 | 1832 |  |
-| plutotv | OK | 0 | 1336 |  |
-| seriesflix | OK | 0 | 1980 |  |
-| seriesmetro | OK | 0 | 3544 |  |
-| tioanime | OK | 0 | 1368 |  |
-| tioplus | OK | 0 | 2292 |  |
-| unlimplay | OK | 0 | 330 |  |
-| vidnest | OK | 0 | 276 |  |
-| vimeus | OK | 0 | 808 |  |
-| vitaminagg | OK | 0 | 3263 |  |
+| vidbolt | OK | 5 | 2506 |  |
+| cuevana | OK | 4 | 11701 |  |
+| gnula | OK | 4 | 9707 |  |
+| pelishax | OK | 2 | 5451 |  |
+| allcalidad | OK | 1 | 3936 |  |
+| allpeliculasse | OK | 1 | 2933 |  |
+| hackstore | OK | 1 | 4415 |  |
+| lamovie | OK | 1 | 4803 |  |
+| pelispanda | OK | 1 | 1251 |  |
+| animeav1 | OK | 0 | 2358 |  |
+| animejl | OK | 0 | 3223 |  |
+| cinecalidad | OK | 0 | 27008 |  |
+| donghualife | OK | 0 | 3973 |  |
+| entrepeliculasyseries | OK | 0 | 2100 |  |
+| frikiseries | OK | 0 | 1596 |  |
+| henaojara | OK | 0 | 2252 |  |
+| homecine | OK | 0 | 6750 |  |
+| monoschinos | OK | 0 | 2411 |  |
+| peliculasflix | OK | 0 | 4965 |  |
+| peliserieshoy | OK | 0 | 1936 |  |
+| pelispedia | OK | 0 | 3622 |  |
+| pelisplus | OK | 0 | 4072 |  |
+| plutotv | OK | 0 | 2442 |  |
+| seriesflix | OK | 0 | 3975 |  |
+| seriesmetro | OK | 0 | 8476 |  |
+| tioanime | OK | 0 | 2817 |  |
+| tioplus | OK | 0 | 3851 |  |
+| unlimplay | OK | 0 | 574 |  |
+| vidnest | OK | 0 | 643 |  |
+| vimeus | OK | 0 | 1458 |  |
+| vitaminagg | OK | 0 | 5103 |  |
 
 ### Serie: Breaking Bad T1E1 (TMDB 1396)
 
-Total: 20 streams · duplicados eliminados: 0 · tiempo: 10672 ms
+Total: 20 streams · duplicados eliminados: 0 · tiempo: 11467 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| vidbolt | OK | 5 | 985 |  |
-| pelispedia | OK | 3 | 10670 |  |
-| seriesflix | OK | 3 | 3644 |  |
-| allcalidad | OK | 1 | 2168 |  |
-| allpeliculasse | OK | 1 | 2199 |  |
-| cinecalidad | OK | 1 | 8664 |  |
-| cuevana | OK | 1 | 2892 |  |
-| gnula | OK | 1 | 2891 |  |
-| hackstore | OK | 1 | 1840 |  |
-| lamovie | OK | 1 | 2636 |  |
-| pelishax | OK | 1 | 1846 |  |
-| pelispanda | OK | 1 | 1492 |  |
-| animeav1 | OK | 0 | 968 |  |
-| animejl | OK | 0 | 2474 |  |
-| donghualife | OK | 0 | 566 |  |
-| entrepeliculasyseries | OK | 0 | 966 |  |
-| frikiseries | OK | 0 | 52 |  |
-| henaojara | OK | 0 | 915 |  |
-| homecine | OK | 0 | 1405 |  |
-| monoschinos | OK | 0 | 1153 |  |
-| mundodonghua | OK | 0 | 641 |  |
-| peliserieshoy | OK | 0 | 711 |  |
-| pelisplus | OK | 0 | 1155 |  |
-| plutotv | OK | 0 | 839 |  |
-| seriesmetro | OK | 0 | 2920 |  |
-| tioanime | OK | 0 | 1863 |  |
-| tioplus | OK | 0 | 1417 |  |
-| unlimplay | OK | 0 | 460 |  |
-| vidnest | OK | 0 | 383 |  |
-| vimeus | OK | 0 | 674 |  |
-| vitaminagg | OK | 0 | 2464 |  |
+| vidbolt | OK | 5 | 1105 |  |
+| pelispedia | OK | 3 | 11465 |  |
+| seriesflix | OK | 3 | 4301 |  |
+| allcalidad | OK | 1 | 2508 |  |
+| allpeliculasse | OK | 1 | 2894 |  |
+| cinecalidad | OK | 1 | 10391 |  |
+| cuevana | OK | 1 | 2989 |  |
+| gnula | OK | 1 | 3495 |  |
+| hackstore | OK | 1 | 1924 |  |
+| lamovie | OK | 1 | 3513 |  |
+| pelishax | OK | 1 | 1964 |  |
+| pelispanda | OK | 1 | 3141 |  |
+| animeav1 | OK | 0 | 1542 |  |
+| animejl | OK | 0 | 3148 |  |
+| donghualife | OK | 0 | 897 |  |
+| entrepeliculasyseries | OK | 0 | 807 |  |
+| frikiseries | OK | 0 | 56 |  |
+| henaojara | OK | 0 | 1361 |  |
+| homecine | OK | 0 | 3578 |  |
+| monoschinos | OK | 0 | 1359 |  |
+| mundodonghua | OK | 0 | 1153 |  |
+| peliserieshoy | OK | 0 | 556 |  |
+| pelisplus | OK | 0 | 1050 |  |
+| plutotv | OK | 0 | 975 |  |
+| seriesmetro | OK | 0 | 5111 |  |
+| tioanime | OK | 0 | 2116 |  |
+| tioplus | OK | 0 | 1635 |  |
+| unlimplay | OK | 0 | 360 |  |
+| vidnest | OK | 0 | 271 |  |
+| vimeus | OK | 0 | 560 |  |
+| vitaminagg | OK | 0 | 2768 |  |
 
 ### Anime: Attack on Titan T1E1 (TMDB 1429)
 
-Total: 32 streams · duplicados eliminados: 5 · tiempo: 12293 ms
+Total: 32 streams · duplicados eliminados: 5 · tiempo: 12886 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| animeav1 | OK | 11 | 3337 |  |
-| monoschinos | OK | 8 | 8663 |  |
-| henaojara | OK | 5 | 5177 |  |
-| animejl | OK | 3 | 10879 |  |
-| vidbolt | OK | 3 | 1909 |  |
-| tioanime | OK | 2 | 7817 |  |
-| allcalidad | OK | 1 | 1991 |  |
-| cuevana | OK | 1 | 2938 |  |
-| gnula | OK | 1 | 2701 |  |
-| lamovie | OK | 1 | 2253 |  |
-| pelishax | OK | 1 | 1276 |  |
-| allpeliculasse | OK | 0 | 873 |  |
-| cinecalidad | OK | 0 | 6744 |  |
-| donghualife | OK | 0 | 2741 |  |
-| entrepeliculasyseries | OK | 0 | 816 |  |
-| frikiseries | OK | 0 | 49 |  |
-| hackstore | OK | 0 | 2741 |  |
-| homecine | OK | 0 | 3127 |  |
-| mundodonghua | OK | 0 | 960 |  |
-| peliserieshoy | OK | 0 | 448 |  |
-| pelispanda | OK | 0 | 538 |  |
-| pelispedia | OK | 0 | 1334 |  |
-| pelisplus | OK | 0 | 993 |  |
-| plutotv | OK | 0 | 743 |  |
-| seriesflix | OK | 0 | 2231 |  |
-| seriesmetro | OK | 0 | 3684 |  |
-| tioplus | OK | 0 | 1253 |  |
-| unlimplay | OK | 0 | 342 |  |
-| vidnest | OK | 0 | 340 |  |
-| vimeus | OK | 0 | 518 |  |
-| vitaminagg | OK | 0 | 2692 |  |
+| animeav1 | OK | 11 | 7605 |  |
+| monoschinos | OK | 8 | 10400 |  |
+| henaojara | OK | 5 | 10178 |  |
+| animejl | OK | 3 | 11236 |  |
+| vidbolt | OK | 3 | 1089 |  |
+| tioanime | OK | 2 | 7304 |  |
+| allcalidad | OK | 1 | 3284 |  |
+| cuevana | OK | 1 | 3589 |  |
+| gnula | OK | 1 | 3423 |  |
+| lamovie | OK | 1 | 5040 |  |
+| pelishax | OK | 1 | 1381 |  |
+| allpeliculasse | OK | 0 | 863 |  |
+| cinecalidad | OK | 0 | 11597 |  |
+| donghualife | OK | 0 | 4569 |  |
+| entrepeliculasyseries | OK | 0 | 1189 |  |
+| frikiseries | OK | 0 | 52 |  |
+| hackstore | OK | 0 | 6206 |  |
+| homecine | OK | 0 | 3744 |  |
+| mundodonghua | OK | 0 | 1322 |  |
+| peliserieshoy | OK | 0 | 624 |  |
+| pelispanda | OK | 0 | 402 |  |
+| pelispedia | OK | 0 | 1647 |  |
+| pelisplus | OK | 0 | 1145 |  |
+| plutotv | OK | 0 | 951 |  |
+| seriesflix | OK | 0 | 2101 |  |
+| seriesmetro | OK | 0 | 4181 |  |
+| tioplus | OK | 0 | 1400 |  |
+| unlimplay | OK | 0 | 325 |  |
+| vidnest | OK | 0 | 308 |  |
+| vimeus | OK | 0 | 703 |  |
+| vitaminagg | OK | 0 | 2500 |  |
 
 ### Donghua: Perfect World T1E1 (TMDB 7120)
 
-Total: 5 streams · duplicados eliminados: 0 · tiempo: 10790 ms
+Total: 5 streams · duplicados eliminados: 0 · tiempo: 10514 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| mundodonghua | OK | 3 | 2828 |  |
-| donghualife | OK | 1 | 1484 |  |
-| vidbolt | OK | 1 | 10000 |  |
-| allcalidad | OK | 0 | 1463 |  |
-| allpeliculasse | OK | 0 | 738 |  |
-| animeav1 | OK | 0 | 419 |  |
-| animejl | OK | 0 | 1071 |  |
-| cinecalidad | OK | 0 | 9349 |  |
-| cuevana | OK | 0 | 1196 |  |
-| entrepeliculasyseries | OK | 0 | 789 |  |
-| frikiseries | OK | 0 | 46 |  |
-| gnula | OK | 0 | 562 |  |
-| hackstore | OK | 0 | 2390 |  |
-| henaojara | OK | 0 | 582 |  |
-| homecine | OK | 0 | 3135 |  |
-| lamovie | OK | 0 | 1774 |  |
-| monoschinos | OK | 0 | 662 |  |
-| peliserieshoy | OK | 0 | 610 |  |
-| pelishax | OK | 0 | 177 |  |
-| pelispanda | OK | 0 | 539 |  |
-| pelispedia | OK | 0 | 1280 |  |
-| pelisplus | OK | 0 | 683 |  |
-| plutotv | OK | 0 | 956 |  |
-| seriesflix | OK | 0 | 2002 |  |
-| seriesmetro | OK | 0 | 3736 |  |
-| tioanime | OK | 0 | 713 |  |
-| tioplus | OK | 0 | 1258 |  |
-| unlimplay | OK | 0 | 318 |  |
-| vidnest | OK | 0 | 298 |  |
-| vimeus | OK | 0 | 549 |  |
-| vitaminagg | OK | 0 | 2230 |  |
+| mundodonghua | OK | 3 | 2449 |  |
+| donghualife | OK | 1 | 1744 |  |
+| vidbolt | OK | 1 | 9724 |  |
+| allcalidad | OK | 0 | 1358 |  |
+| allpeliculasse | OK | 0 | 808 |  |
+| animeav1 | OK | 0 | 474 |  |
+| animejl | OK | 0 | 1146 |  |
+| cinecalidad | OK | 0 | 6677 |  |
+| cuevana | OK | 0 | 790 |  |
+| entrepeliculasyseries | OK | 0 | 782 |  |
+| frikiseries | OK | 0 | 62 |  |
+| gnula | OK | 0 | 378 |  |
+| hackstore | OK | 0 | 2914 |  |
+| henaojara | OK | 0 | 465 |  |
+| homecine | OK | 0 | 3026 |  |
+| lamovie | OK | 0 | 1652 |  |
+| monoschinos | OK | 0 | 459 |  |
+| peliserieshoy | OK | 0 | 454 |  |
+| pelishax | OK | 0 | 209 |  |
+| pelispanda | OK | 0 | 620 |  |
+| pelispedia | OK | 0 | 1223 |  |
+| pelisplus | OK | 0 | 778 |  |
+| plutotv | OK | 0 | 1013 |  |
+| seriesflix | OK | 0 | 1924 |  |
+| seriesmetro | OK | 0 | 3940 |  |
+| tioanime | OK | 0 | 729 |  |
+| tioplus | OK | 0 | 1274 |  |
+| unlimplay | OK | 0 | 378 |  |
+| vidnest | OK | 0 | 250 |  |
+| vimeus | OK | 0 | 544 |  |
+| vitaminagg | OK | 0 | 1934 |  |
 
 ## Pruebas pendientes (requieren dispositivo o despliegue)
 

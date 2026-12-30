@@ -92,3 +92,24 @@ Proveedores adaptados de los scrapers públicos de la comunidad latina para Nuvi
 - Salud: https://jincho-golden-multisource.vercel.app/health
 
 Instalar: en Stremio (*Addons → Instalar desde URL*) o en Nuvio (*Ajustes → Addons*) pega la URL del manifest (o la URL `/c/<config>/manifest.json` que genera `/configure`).
+## Capacidad y estabilidad (Vercel Hobby, plan gratis)
+
+Presupuesto Hobby (2026): 4 h de CPU activa/mes, 1M invocaciones, 1M peticiones de borde, 100 GB de transferencia, 300 s por funcion, 2 GB RAM.
+
+Capas de cache apiladas:
+1. **Borde (CDN de Vercel)**: manifest 10 min, catalogos 10 min, metas 15 min, streams 3 min (`stale-while-revalidate`). Un HIT no consume CPU ni invocacion de funcion.
+2. **Memoria de la funcion**: respuestas crudas de proveedores 10 min y catalogos/metas 30 min.
+3. **Dedupe + normalizacion** por peticion.
+
+Consumo medido: busqueda completa de 32 proveedores ~1-1,6 s de CPU (~9 s de reloj por timeout de 9 s); catalogos/metas ~0,1-0,3 s de CPU la primera vez y 0 en HIT de borde.
+
+Estimacion practica:
+
+| Uso | Usuarios estimados | Nota |
+|---|---|---|
+| Ligero (3-5 busquedas/mes, catalogo ocasional) | ~5.000 | Todo cabe en 4 h CPU gracias a cache de borde |
+| Moderado (10-15 busquedas/mes + navegar catalogo a diario) | ~2.000 | Objetivo del proyecto; vigilar peticiones de borde (1M/mes) |
+| Intenso (30+ busquedas/mes o titulos poco populares) | ~1.000 | Contenido poco popular no aprovecha cache |
+| Mas de 2.000-3.000 activos intensos | - | Subir a Vercel Pro ($20), Cloudflare Workers Paid ($5, 30M CPU-ms) o VPS 2 GB |
+
+Mecanismos de estabilidad: timeout de 9 s y aislamiento por proveedor (`core/error-handler.js`), concurrencia 16, reintentos de TMDB (3 intentos), cache de 3 niveles, errores reportados por busqueda (`?debug=1`), `/health`, pruebas automaticas (27) y logs de cada peticion en Vercel.

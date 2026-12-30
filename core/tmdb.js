@@ -10,9 +10,17 @@ const cache = new TtlCache({ ttlMs: 24 * 3600 * 1000, maxEntries: 4000 });
 async function tmdbFetch(path) {
   const sep = path.includes('?') ? '&' : '?';
   const url = `${TMDB_BASE}${path}${sep}api_key=${TMDB_KEY}`;
-  const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'JinchoGoldenMultisource/1.0' } });
-  if (!res.ok) throw new Error(`TMDB ${res.status} en ${path}`);
-  return res.json();
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'JinchoGoldenMultisource/1.0' }, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+      if (res.ok) return await res.json();
+      lastErr = new Error(`TMDB ${res.status} en ${path}`);
+      if (res.status < 500 && res.status !== 429) break;
+    } catch (err) { lastErr = err; }
+    await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+  }
+  throw lastErr || new Error('TMDB sin respuesta');
 }
 
 // Convierte el id que envia Stremio/Nuvio (tt1234567, tt1234567:1:2, tmdb:550) al id numerico de TMDB.
