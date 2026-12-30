@@ -21,6 +21,7 @@ function normalizeConfig(raw) {
   if (Array.isArray(c.p)) out.p = c.p.map(String);
   if (typeof c.other === 'boolean') out.other = c.other;
   if (typeof c.validate === 'boolean') out.validate = c.validate;
+  if (typeof c.roku === 'boolean') out.roku = c.roku;
   if (typeof c.prefer === 'string') out.prefer = c.prefer;
   return out;
 }

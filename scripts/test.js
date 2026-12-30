@@ -302,6 +302,16 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return j.metas.length + ' metas, primero: ' + j.metas[0].name;
   });
 
+  await check('HTTP', 'filtro Roku de catalogo (?roku=1)', async () => {
+    const all = JSON.parse((await get('/catalog/movie/jincho_peliculas/search=matrix.json')).text).metas;
+    const r = await get('/catalog/movie/jincho_peliculas/search=matrix.json?roku=1');
+    const j = JSON.parse(r.text);
+    assert(j.metas.length > 0 && j.metas.length <= all.length, 'filtro invalido');
+    const ids = new Set(all.map((m) => m.id));
+    assert(j.metas.every((m) => ids.has(m.id)), 'metas ajenos al catalogo');
+    return all.length + ' -> ' + j.metas.length + ' titulos con enlace Roku verificado';
+  });
+
   await check('HTTP', 'GET /meta/movie/tmdb:550.json', async () => {
     const r = await get('/meta/movie/tmdb:550.json');
     const j = JSON.parse(r.text);

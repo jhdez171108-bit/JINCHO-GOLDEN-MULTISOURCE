@@ -67,6 +67,7 @@ a{color:var(--gold)}
   <div class="opt">
     <label><input type="checkbox" id="other"> Incluir otros idiomas (además de español / subtitulado)</label>
     <label><input type="checkbox" id="validate"> Validar enlaces por HTTP antes de devolverlos (más lento)</label>
+    <label><input type="checkbox" id="roku"> Filtrar catálogo: ocultar títulos sin enlace Roku OS verificado</label>
   </div>
   <div id="cats"></div>
   <div class="out">
@@ -113,6 +114,7 @@ function currentCfg(){
   const cfg = { v: 1, p: Array.from(state) };
   cfg.other = document.getElementById('other').checked;
   cfg.validate = document.getElementById('validate').checked;
+  cfg.roku = document.getElementById('roku').checked;
   cfg.prefer = 'es';
   return cfg;
 }
@@ -131,6 +133,7 @@ document.getElementById('all').onclick = () => { DATA.providers.forEach(p => sta
 document.getElementById('none').onclick = () => { state.clear(); render(); };
 document.getElementById('other').onchange = updateUrl;
 document.getElementById('validate').onchange = updateUrl;
+document.getElementById('roku').onchange = updateUrl;
 document.getElementById('copy').onclick = async () => { const u = updateUrl(); try{ await navigator.clipboard.writeText(u); }catch(e){} document.getElementById('copy').textContent='Copiado'; setTimeout(()=>document.getElementById('copy').textContent='Copiar URL',1500); };
 document.getElementById('nuvio').onclick = async () => { const u = updateUrl(); try{ await navigator.clipboard.writeText(u); }catch(e){} };
 document.getElementById('stremio').onclick = () => { const u = updateUrl().replace(/^https?:\\/\\//,'stremio://'); window.location.href = u; };
