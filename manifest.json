@@ -1,6 +1,6 @@
 {
   "id": "com.jincho.goldenmultisource",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "name": "JINCHO GOLDEN MULTISOURCE",
   "description": "Multiscraper latino para Stremio y Nuvio (addon): 32 proveedores de películas, series, anime y donghua ejecutados en el servidor del addon, con prioridad de idioma (latino > castellano > subtitulado) y clasificación de compatibilidad Roku OS. Configurable: elige proveedores en /configure.",
   "logo": "/assets/logos/jincho.svg",
@@ -1234,7 +1234,8 @@
         "xupalace",
         "gnulahd",
         "pelis182",
-        "cineflix"
+        "cineflix",
+        "multibridge"
       ]
     },
     {
@@ -1285,7 +1286,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "cinecalidad",
@@ -1306,7 +1307,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "peliserieshoy",
@@ -1369,7 +1370,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "cuevana",
@@ -1474,7 +1475,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "entrepeliculasyseries",
@@ -1516,7 +1517,7 @@
         "movie",
         "tv"
       ],
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "peliculasflix",
@@ -1620,7 +1621,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "plutotv",
@@ -1704,7 +1705,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "vidbolt",
@@ -1942,7 +1943,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "areadocumental",
@@ -2005,7 +2006,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "danimados",
@@ -2282,7 +2283,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rcn",
@@ -2387,7 +2388,7 @@
         "movie",
         "tv"
       ],
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "tiodonghua",
@@ -2433,6 +2434,30 @@
         "tv"
       ],
       "enabled": false
+    },
+    {
+      "id": "multibridge",
+      "name": "Multi Bridge",
+      "category": "movies-series",
+      "categoryLabel": "A. PELÍCULAS Y SERIES",
+      "version": "0.3.114",
+      "description": "Multi Bridge (worker): 15 canales latinos (Cuevana2, PoseidonHD, SeriesKao, CineCalidad, PelisForte, EntrePeliculas, LaMovie, RepelisHD, Kindor, HomeCine, HackTorrent, AresHD, RetroTV, CineClasico).",
+      "author": "MultiBridge",
+      "file": "providers/movies-series/multibridge.js",
+      "path": "/providers/movies-series/multibridge.js",
+      "logo": "/assets/logos/multibridge.svg",
+      "languages": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
     }
   ],
   "languages": [

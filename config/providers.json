@@ -21,7 +21,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "cinecalidad",
@@ -42,7 +42,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "peliserieshoy",
@@ -105,7 +105,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "cuevana",
@@ -210,7 +210,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "entrepeliculasyseries",
@@ -252,7 +252,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "peliculasflix",
@@ -356,7 +356,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "plutotv",
@@ -440,7 +440,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "vidbolt",
@@ -678,7 +678,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "areadocumental",
@@ -741,7 +741,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "danimados",
@@ -1018,7 +1018,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "rcn",
@@ -1123,7 +1123,7 @@
       "tv"
     ],
     "homepage": null,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "tiodonghua",
@@ -1169,5 +1169,29 @@
     ],
     "homepage": "https://cineflix.click",
     "enabled": false
+  },
+  {
+    "id": "multibridge",
+    "name": "Multi Bridge",
+    "category": "movies-series",
+    "description": "Multi Bridge (worker): 15 canales latinos (Cuevana2, PoseidonHD, SeriesKao, CineCalidad, PelisForte, EntrePeliculas, LaMovie, RepelisHD, Kindor, HomeCine, HackTorrent, AresHD, RetroTV, CineClasico).",
+    "version": "0.3.114",
+    "author": "MultiBridge",
+    "file": "providers/movies-series/multibridge.js",
+    "logo": "assets/logos/multibridge.svg",
+    "logoRemote": null,
+    "languages": [
+      "es"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "homepage": "https://mb-addon-test.worker-vidhide.workers.dev",
+    "enabled": true
   }
 ]

@@ -96,7 +96,7 @@ async function search(req) {
     season: r.season != null && r.season !== '' ? Number(r.season) : null,
     episode: r.episode != null && r.episode !== '' ? Number(r.episode) : null
   };
-  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 7500);
+  const timeoutMs = Number(r.timeoutMs || process.env.PROVIDER_TIMEOUT_MS || 6500);
   const concurrency = Math.max(1, Math.min(16, Number(r.concurrency || process.env.PROVIDER_CONCURRENCY || 16)));
   const useCache = r.useCache !== false;
   const selected = selectProviders({ type, enabled: r.enabled, category: r.category, categories: r.categories });
@@ -162,8 +162,8 @@ async function search(req) {
   const finalStreams = langResult.streams.slice().sort(compareStreams);
   let delivered = finalStreams;
   if (r.verify !== false && delivered.length) {
-    const limit = Math.min(delivered.length, Number(r.verifyLimit || 16));
-    const vTimeout = Number(r.verifyTimeoutMs || 2500);
+    const limit = Math.min(delivered.length, Number(r.verifyLimit || 12));
+    const vTimeout = Number(r.verifyTimeoutMs || 2000);
     await Promise.all(delivered.slice(0, limit).map(async (s) => {
       const headers = s._jincho && s._jincho.roku ? s._jincho.roku.headers : {};
       const probe = await probeRoku(s.url, headers, vTimeout);

@@ -8,7 +8,7 @@ const { TtlCache } = require('./cache');
 
 const cache = new TtlCache({ ttlMs: 12 * 3600 * 1000, maxEntries: 4000 });
 const inflight = new Map();
-const QUICK_PROVIDERS = (process.env.ROKU_FILTER_PROVIDERS || 'vidbolt,moviebox,pelishax').split(',').map((s) => s.trim()).filter(Boolean);
+const QUICK_PROVIDERS = (process.env.ROKU_FILTER_PROVIDERS || 'vidbolt,moviebox,xupalace,pelishax').split(',').map((s) => s.trim()).filter(Boolean);
 const PROVIDER_TIMEOUT_MS = Number(process.env.ROKU_FILTER_TIMEOUT_MS || 5000);
 const PROBE_TIMEOUT_MS = Number(process.env.ROKU_FILTER_PROBE_MS || 2000);
 
