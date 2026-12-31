@@ -224,45 +224,145 @@ async function fetchSnippet(url, headers, timeoutMs) {
 }
 
 const MEDIA_KINDS = ['hls', 'mp4', 'video', 'binary', 'dash'];
+const RESTRICTED_CODECS = /hev1|hvc1|hevc|h\.?265|av01|vp09/i;
 
-async function probeRoku(url, headers, timeoutMs) {
-  const opts = timeoutMs || 4500;
-  const h = headers || {};
-  const hasHeaders = Object.keys(h).length > 0;
-  let first = await fetchSnippet(url, {}, opts);
-  if (first.ok && MEDIA_KINDS.includes(first.kind)) return Object.assign({ ok: true, mode: 'none' }, first);
-  if (hasHeaders) {
-    const second = await fetchSnippet(url, h, opts);
-    if (second.ok && MEDIA_KINDS.includes(second.kind)) return Object.assign({ ok: true, mode: 'headers' }, second);
-    if (!first.ok || first.kind === 'html' || first.kind === 'other') first = second;
-  }
-  return Object.assign({ ok: false, mode: hasHeaders ? 'headers' : 'none' }, first);
+function attrMap(line) {
+  const out = {};
+  const re = /([A-Z0-9-]+)=("[^"]*"|[^,]*)/g;
+  let m;
+  while ((m = re.exec(line))) out[m[1]] = String(m[2] || '').replace(/^"|"$/g, '');
+  return out;
 }
 
-// Aplica el resultado de probeRoku al stream: reclasifica (A/B/D), ajusta formato y limpia cabeceras si no hacen falta.
+async function fetchText(url, headers, timeoutMs, range) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const hdrs = Object.assign({ Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' }, range ? { Range: range } : {}, headers || {});
+    const res = await fetch(url, { method: 'GET', headers: hdrs, redirect: 'follow', signal: ctrl.signal });
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    let text = '';
+    try { text = range ? (await res.text()).slice(0, 400) : await res.text(); } catch (e) { /* cuerpo opcional */ }
+    return { ok: res.status >= 200 && res.status < 400, status: res.status, contentType, text: String(text || ''), finalUrl: res.url || url };
+  } catch (err) {
+    return { ok: false, status: 0, contentType: '', text: '', error: err && err.name ? err.name : String(err && err.message ? err.message : err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Comprueba la cadena real que reproduce el reproductor: master -> variante -> audio -> primer segmento.
+// Devuelve ok, tipo, codec (restricted si HEVC/AV1) y motivo.
+async function runChain(url, headers, timeoutMs) {
+  const first = await fetchText(url, headers, timeoutMs, '');
+  if (!first.ok) return { ok: false, status: first.status, contentType: first.contentType, kind: 'other', error: first.error };
+  const isHls = /mpegurl|m3u8/.test(first.contentType) || first.text.replace(/^\uFEFF/, '').trimStart().startsWith('#EXTM3U');
+  if (isHls) {
+    const playlist = first.text;
+    const lines = playlist.split(/\r?\n/).map((l) => l.trim());
+    let mediaUrl = url;
+    let mediaText = playlist;
+    let codecLine = '';
+    const variantIdx = lines.findIndex((l) => l.startsWith('#EXT-X-STREAM-INF'));
+    if (variantIdx >= 0) {
+      // elegir la primera variante (o una H.264 si aparece)
+      let pick = null;
+      for (let i = 0; i < lines.length; i++) {
+        if (!lines[i].startsWith('#EXT-X-STREAM-INF')) continue;
+        const uri = (lines.slice(i + 1).find((x) => x && !x.startsWith('#')) || '').trim();
+        if (!uri) continue;
+        const attrs = attrMap(lines[i]);
+        if (!pick) pick = { uri, attrs };
+        if (attrs.CODECS && /avc1/i.test(attrs.CODECS)) { pick = { uri, attrs }; break; }
+      }
+      if (!pick) return { ok: false, status: first.status, contentType: first.contentType, kind: 'hls', error: 'sin variante' };
+      codecLine = pick.attrs.CODECS || '';
+      try { mediaUrl = new URL(pick.uri, url).toString(); } catch (e) { return { ok: false, status: 0, kind: 'hls', error: 'uri invalida' }; }
+      const variant = await fetchText(mediaUrl, headers, timeoutMs, '');
+      if (!variant.ok || !variant.text.includes('#EXTM3U')) return { ok: false, status: variant.status, contentType: variant.contentType, kind: 'hls', error: 'variante fallo' };
+      mediaText = variant.text;
+    }
+    // pista de audio separada (si existe)
+    const audioLine = lines.find((l) => l.startsWith('#EXT-X-MEDIA') && /TYPE=AUDIO/i.test(l) && /URI=/.test(l));
+    if (audioLine) {
+      const auri = attrMap(audioLine).URI;
+      if (auri) {
+        try {
+          const ares = await fetchText(new URL(auri, url).toString(), headers, timeoutMs, '');
+          if (!ares.ok || !ares.text.includes('#EXTM3U')) return { ok: false, status: ares.status, kind: 'hls', error: 'audio fallo' };
+        } catch (e) { return { ok: false, status: 0, kind: 'hls', error: 'audio uri' }; }
+      }
+    }
+    // primer segmento (o init-map)
+    const mlines = mediaText.split(/\r?\n/).map((l) => l.trim());
+    const seg = mlines.find((l) => l && !l.startsWith('#'));
+    const mapLine = mlines.find((l) => l.startsWith('#EXT-X-MAP'));
+    if (!seg && !mapLine) return { ok: false, status: 200, kind: 'hls', error: 'sin segmentos' };
+    const target = mapLine ? attrMap(mapLine).URI : seg;
+    try {
+      const segUrl = new URL(target, mediaUrl).toString();
+      const sr = await fetchText(segUrl, headers, timeoutMs, 'bytes=0-1023');
+      if (!sr.ok) return { ok: false, status: sr.status, contentType: sr.contentType, kind: 'hls', error: 'segmento fallo' };
+    } catch (e) { return { ok: false, status: 0, kind: 'hls', error: 'segmento uri' }; }
+    const restricted = RESTRICTED_CODECS.test(codecLine);
+    return { ok: true, status: first.status, contentType: first.contentType, kind: 'hls', codec: codecLine || null, codecRestricted: restricted, audioOnly: false };
+  }
+  if (/dash\+xml/.test(first.contentType)) return { ok: true, status: first.status, contentType: first.contentType, kind: 'dash', codecRestricted: false };
+  if (/^video\//.test(first.contentType) || /octet-stream|binary/.test(first.contentType)) {
+    // mp4: comprobar tambien una peticion parcial pequena
+    const r = await fetchText(url, headers, timeoutMs, 'bytes=0-1023');
+    if (!r.ok) return { ok: false, status: r.status, contentType: r.contentType, kind: 'mp4' };
+    return { ok: true, status: r.status, contentType: r.contentType, kind: /mp4/.test(r.contentType) ? 'mp4' : 'video', codecRestricted: false };
+  }
+  if (/text\/html/.test(first.contentType) || /^\s*<(!doctype|html)/i.test(first.text)) return { ok: false, status: first.status, contentType: first.contentType, kind: 'html' };
+  return { ok: false, status: first.status, contentType: first.contentType, kind: 'other' };
+}
+
+// Verificacion Roku real y profunda: sin cabeceras (clase A) y, si falla, con las del proveedor (clase B).
+async function probeRoku(url, headers, timeoutMs) {
+  const opts = timeoutMs || 4000;
+  const h = headers || {};
+  const hasHeaders = Object.keys(h).length > 0;
+  const noH = await runChain(url, {}, opts);
+  if (noH.ok) return Object.assign({ mode: 'none' }, noH);
+  if (hasHeaders) {
+    const withH = await runChain(url, h, opts);
+    if (withH.ok) return Object.assign({ mode: 'headers' }, withH);
+    return Object.assign({ mode: 'headers' }, withH);
+  }
+  return Object.assign({ mode: 'none' }, noH);
+}
+
+// Aplica el resultado del probe al stream: A = cadena completa sin cabeceras y codec compatible (H.264/AAC);
+// B = con cabeceras o codec restringido (HEVC/AV1) o contenedor limitado; D = fallo la cadena.
 function applyProbe(stream, probe) {
   const j = stream && stream._jincho;
   if (!j || !j.roku) return stream;
   const rk = j.roku;
-  rk.probe = { status: probe.status, contentType: probe.contentType, kind: probe.kind, headersMode: probe.mode, checked: true, error: probe.error || null };
+  rk.probe = { status: probe.status, contentType: probe.contentType, kind: probe.kind, headersMode: probe.mode, codec: probe.codec || null, codecRestricted: Boolean(probe.codecRestricted), checked: true, error: probe.error || null };
   if (!probe.ok) {
     rk.class = 'D'; rk.label = CLASS.D; rk.order = 4; rk.headersRequired = false;
-    rk.reasons = [`Verificacion real fallida: HTTP ${probe.status || 'sin respuesta'} ${probe.contentType || ''}${probe.error ? ' (' + probe.error + ')' : ''}`];
+    rk.reasons = ['Verificacion real fallida: ' + (probe.error || ('HTTP ' + (probe.status || 'sin respuesta'))) + (probe.status ? ' (HTTP ' + probe.status + ')' : '')];
     return stream;
   }
   let fmt = rk.format;
   if (probe.kind === 'hls') fmt = 'hls'; else if (probe.kind === 'mp4') fmt = 'mp4'; else if (probe.kind === 'dash') fmt = 'dash';
   j.format = fmt; rk.format = fmt;
-  if (probe.mode === 'none') {
+  const restrictedCodec = Boolean(probe.codecRestricted);
+  const limitedContainer = fmt === 'dash' || fmt === 'mkv' || fmt === 'mpegts' || fmt === 'm4v';
+  if (probe.mode === 'none' && !restrictedCodec && !limitedContainer) {
     rk.class = 'A'; rk.label = CLASS.A; rk.order = 0; rk.headersRequired = false;
-    rk.reasons = [`Verificado por HTTP sin cabeceras: ${fmt === 'hls' ? 'HLS (#EXTM3U)' : fmt.toUpperCase()} reproducido por Roku OS directo`];
+    rk.reasons = ['Cadena verificada sin cabeceras: ' + (fmt === 'hls' ? 'HLS (' + (probe.codec || 'H.264/AAC') + ')' : fmt.toUpperCase()) + ' + segmento OK'];
     if (stream.behaviorHints) { delete stream.behaviorHints.proxyHeaders; delete stream.behaviorHints.notWebReady; }
     rk.headers = {};
   } else {
-    if (fmt === 'dash' || fmt === 'mkv' || fmt === 'mpegts' || fmt === 'm4v') { rk.class = 'B'; rk.label = CLASS.B; rk.order = 1; }
-    else { rk.class = 'B'; rk.label = CLASS.B; rk.order = 1; }
-    rk.headersRequired = true;
-    rk.reasons = [`Verificado con cabeceras (${Object.keys(rk.headers || {}).join(', ')}): ${fmt === 'hls' ? 'HLS (#EXTM3U)' : fmt.toUpperCase()}${rk.headers && Object.keys(rk.headers).length ? '; requiere proxyHeaders en el reproductor' : ''}`];
+    rk.class = 'B'; rk.label = CLASS.B; rk.order = 1;
+    rk.headersRequired = probe.mode === 'headers';
+    const why = [];
+    if (probe.mode === 'headers') why.push('requiere cabeceras');
+    if (restrictedCodec) why.push('codec ' + (probe.codec || 'HEVC/AV1'));
+    if (limitedContainer) why.push('contenedor ' + fmt);
+    rk.reasons = ['Cadena OK con restricciones: ' + why.join(', ' )];
   }
   return stream;
 }

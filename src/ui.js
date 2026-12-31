@@ -67,7 +67,7 @@ a{color:var(--gold)}
   <div class="opt">
     <label><input type="checkbox" id="other"> Incluir otros idiomas (además de español / subtitulado)</label>
     <label><input type="checkbox" id="validate"> Validar enlaces por HTTP antes de devolverlos (más lento)</label>
-    <label><input type="checkbox" id="roku"> Filtrar catálogo: ocultar títulos sin enlace Roku OS verificado</label>
+    <label><input type="checkbox" id="roku" checked> Filtrar catálogo: ocultar títulos sin enlace Roku OS verificado</label>
   </div>
   <div id="cats"></div>
   <div class="out">

@@ -281,12 +281,12 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   });
 
   await check('HTTP', 'GET /catalog/movie/jincho_peliculas.json', async () => {
-    const r = await get('/catalog/movie/jincho_peliculas.json');
+    const r = await get('/catalog/movie/jincho_peliculas.json?roku=0');
     const j = JSON.parse(r.text);
     assert(r.status === 200 && Array.isArray(j.metas) && j.metas.length === 20, 'metas: ' + (j.metas && j.metas.length));
     assert(/^tmdb:\d+$/.test(j.metas[0].id) && j.metas[0].poster && j.metas[0].name, 'meta preview incompleto');
     const extra = [];
-    for (const p of ['/catalog/movie/jincho_peliculas_tendencias.json', '/catalog/series/jincho_series.json', '/catalog/series/jincho_doramas.json', '/catalog/series/jincho_anime.json', '/catalog/series/jincho_donghua.json', '/catalog/movie/jincho_peliculas_es.json', '/catalog/movie/jincho_peliculas_terror.json']) {
+    for (const p of ['/catalog/movie/jincho_peliculas_tendencias.json?roku=0', '/catalog/series/jincho_series.json?roku=0', '/catalog/series/jincho_doramas.json?roku=0', '/catalog/series/jincho_anime.json?roku=0', '/catalog/series/jincho_donghua.json?roku=0', '/catalog/movie/jincho_peliculas_es.json?roku=0', '/catalog/movie/jincho_peliculas_terror.json?roku=0']) {
       const rr = await get(p);
       const jj = JSON.parse(rr.text);
       assert(jj.metas.length > 0, 'vacio: ' + p);
@@ -303,7 +303,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   });
 
   await check('HTTP', 'filtro Roku de catalogo (?roku=1)', async () => {
-    const all = JSON.parse((await get('/catalog/movie/jincho_peliculas/search=matrix.json')).text).metas;
+    const all = JSON.parse((await get('/catalog/movie/jincho_peliculas/search=matrix.json?roku=0')).text).metas;
     const r = await get('/catalog/movie/jincho_peliculas/search=matrix.json?roku=1');
     const j = JSON.parse(r.text);
     assert(j.metas.length > 0 && j.metas.length <= all.length, 'filtro invalido');
@@ -332,7 +332,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const ja = JSON.parse(a.text);
     assert(a.status === 200 && ja.streams.length > 0, 'stream por id tmdb vacio');
     const cfg = addon.encodeConfig({ p: ['lamovie'] });
-    const b = await get('/c/' + cfg + '/catalog/series/jincho_series.json');
+    const b = await get('/c/' + cfg + '/catalog/series/jincho_series.json?roku=0');
     const jb = JSON.parse(b.text);
     assert(jb.metas.length === 20, 'catalogo via /c: ' + jb.metas.length);
     return ja.streams.length + ' streams por tmdb:550; catalogo /c OK (' + jb.metas.length + ')';

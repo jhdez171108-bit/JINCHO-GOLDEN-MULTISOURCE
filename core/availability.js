@@ -45,7 +45,7 @@ async function checkOne(meta) {
         for (const s of raw.slice(0, 2)) {
           if (!s || !s.url) continue;
           const pr = await probeRoku(s.url, s.headers || {}, PROBE_TIMEOUT_MS);
-          if (pr.ok) { available = true; return; }
+          if (pr.ok && pr.mode === 'none' && !pr.codecRestricted) { available = true; return; }
         }
       } catch (e) { /* proveedor no disponible */ }
     }));

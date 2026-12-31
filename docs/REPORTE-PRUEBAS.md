@@ -1,6 +1,6 @@
 # Reporte de pruebas — JINCHO GOLDEN MULTISOURCE
 
-- Fecha (UTC): 2026-12-30T20:55:30.939Z
+- Fecha (UTC): 2026-12-31T02:19:09.766Z
 - Entorno: Node v26.15.1 en win32
 - Resultado global: **TODO OK** (29/29)
 
@@ -17,22 +17,22 @@
 | Roku | clasificacion A/B/C/D/E por formato | OK | 12 casos verificados |
 | Errores | un proveedor que lanza excepcion no interrumpe a los demas | OK | excepcion y timeout aislados; proveedor sano respondio |
 | Errores | safeRun captura errores sincronos y asincronos | OK | ok |
-| En vivo | Pelicula: Fight Club (TMDB 550) | OK | 7 streams en 34367 ms \| con resultados: vidbolt:5, cuevana:4, gnula:4, areshd:2, moviebox:2, pelishax:2, allcalidad:1, allpeliculasse:1, gnulahd:1, hackstore:1, lamovie:1, pelis182:1, pelisgo:1, pelispanda:1, xupalace:1 \| Roku: {"A":7} |
-| En vivo | Serie: Breaking Bad T1E1 (TMDB 1396) | OK | 6 streams en 19241 ms \| con resultados: vidbolt:5, areshd:2, cinehdplus:2, moviebox:2, allcalidad:1, allpeliculasse:1, cinecalidad:1, cuevana:1, gnula:1, hackstore:1, lamovie:1, pelis182:1, pelisgo:1, pelishax:1, pelispanda:1, xupalace:1 \| Roku: {"A":6} |
-| En vivo | Anime: Attack on Titan T1E1 (TMDB 1429) | OK | 11 streams en 22925 ms \| con resultados: animeav1:11, jkanime:8, henaojara:5, latanime:4, vidbolt:3, areshd:2, katanime:2, moviebox:2, allcalidad:1, cuevana:1, gnula:1, lamovie:1, pelishax:1, xupalace:1 \| Roku: {"A":11} |
-| En vivo | Donghua: Perfect World T1E1 (TMDB 7120) | OK | 6 streams en 12147 ms \| con resultados: mundodonghua:3, tiodonghua:2, donghualife:1, vidbolt:1 \| Roku: {"A":6} |
-| En vivo | filtrado de espanol latino (allowOther=false) | OK | 7 streams, idiomas: latino, castellano |
+| En vivo | Pelicula: Fight Club (TMDB 550) | OK | 6 streams en 24520 ms \| con resultados: vidbolt:5, cuevana:4, gnula:4, areshd:2, moviebox:2, pelishax:2, allcalidad:1, allpeliculasse:1, cinecalidad:1, cinehdplus:1, gnulahd:1, hackstore:1, lamovie:1, pelis182:1, pelisgo:1, pelispanda:1, xupalace:1 \| Roku: {"A":6} |
+| En vivo | Serie: Breaking Bad T1E1 (TMDB 1396) | OK | 6 streams en 28899 ms \| con resultados: vidbolt:5, areshd:2, cinehdplus:2, moviebox:2, allcalidad:1, allpeliculasse:1, cuevana:1, gnula:1, hackstore:1, lamovie:1, pelis182:1, pelisgo:1, pelishax:1, pelispanda:1 \| Roku: {"A":6} |
+| En vivo | Anime: Attack on Titan T1E1 (TMDB 1429) | OK | 9 streams en 23991 ms \| con resultados: animeav1:11, jkanime:8, henaojara:5, latanime:4, vidbolt:3, areshd:2, moviebox:2, allcalidad:1, cuevana:1, gnula:1, lamovie:1, pelishax:1 \| Roku: {"A":9} |
+| En vivo | Donghua: Perfect World T1E1 (TMDB 7120) | OK | 4 streams en 23572 ms \| con resultados: mundodonghua:3, tiodonghua:2, donghualife:1, vidbolt:1 \| Roku: {"A":4} |
+| En vivo | filtrado de espanol latino (allowOther=false) | OK | 7 streams, idiomas: latino, desconocido |
 | HTTP | GET /manifest.json | OK | 200, 55 proveedores |
-| HTTP | GET /configure (UI de administracion) | OK | 200, HTML 31450 bytes |
+| HTTP | GET /configure (UI de administracion) | OK | 200, HTML 31458 bytes |
 | HTTP | GET /monitor | OK | ok, 55/55 proveedores, peticiones=2 |
 | HTTP | GET /api/providers | OK | 200, 55 proveedores |
 | HTTP | GET /health | OK | ok, disponibles 55/32 |
-| HTTP | GET /stream/movie/tt0137523.json (Fight Club, solo Roku A/B) | OK | 7 streams (A:7 B:undefined), primer enlace: https://usercontent-media-cdn-w6d2kuc3ehpz4wnczfyz.latencywriter-uplin... |
-| HTTP | config por ruta /c/<cfg>/stream/movie/tt0137523.json (solo gnula) | OK | 2 streams solo de Gnula |
-| HTTP | GET /stream/series/tt0903747:1:1.json (Breaking Bad) | OK | 6 streams |
-| HTTP | GET /catalog/movie/jincho_peliculas.json | OK | 20 metas, primero: tmdb:1003596 Avengers: Doomsday \| jincho_peliculas_tendencias:20 jincho_series:20 jincho_doramas:20 jincho_anime:20 jincho_donghua:20 jincho_peliculas_es:20 jincho_peliculas_terror:20 |
-| HTTP | GET /catalog/movie/jincho_peliculas/search=matrix.json | OK | 20 metas, primero: Matrix |
-| HTTP | filtro Roku de catalogo (?roku=1) | OK | 20 -> 5 titulos con enlace Roku verificado |
+| HTTP | GET /stream/movie/tt0137523.json (Fight Club, solo Roku A/B) | OK | 7 streams (A:7 B:undefined), primer enlace: https://usercontent-media-cdn-w6d2qikereg8a9szdtsz.latencywriter-uplin... |
+| HTTP | config por ruta /c/<cfg>/stream/movie/tt0137523.json (solo gnula) | OK | 1 streams solo de Gnula |
+| HTTP | GET /stream/series/tt0903747:1:1.json (Breaking Bad) | OK | 5 streams |
+| HTTP | GET /catalog/movie/jincho_peliculas.json | OK | 20 metas, primero: tmdb:1003596 Avengers: Doomsday \| jincho_peliculas_tendencias?roku=0:20 jincho_series?roku=0:20 jincho_doramas?roku=0:20 jincho_anime?roku=0:20 jincho_donghua?roku=0:20 jincho_peliculas_es?roku=0:20 jincho_peliculas_terror?roku=0:20 |
+| HTTP | GET /catalog/movie/jincho_peliculas/search=matrix.json | OK | 6 metas, primero: Matrix |
+| HTTP | filtro Roku de catalogo (?roku=1) | OK | 20 -> 6 titulos con enlace Roku verificado |
 | HTTP | GET /meta/movie/tmdb:550.json | OK | El club de la pelea \| generos: Drama, Suspense |
 | HTTP | GET /meta/series/tmdb:1396.json (videos/episodios) | OK | 62 episodios, primero: tmdb:1396:1:1 |
 | HTTP | GET /stream/movie/tmdb:550.json y /c/<cfg>/catalog/series/jincho_series.json | OK | 7 streams por tmdb:550; catalogo /c OK (20) |
@@ -42,130 +42,130 @@
 
 ### Pelicula: Fight Club (TMDB 550)
 
-Total: 7 streams · duplicados eliminados: 4 · tiempo: 34367 ms
+Total: 6 streams · duplicados eliminados: 4 · tiempo: 24520 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| vidbolt | OK | 5 | 2749 |  |
-| cuevana | OK | 4 | 11068 |  |
-| gnula | OK | 4 | 11081 |  |
-| areshd | OK | 2 | 11369 |  |
-| moviebox | OK | 2 | 4226 |  |
-| pelishax | OK | 2 | 7225 |  |
-| allcalidad | OK | 1 | 4272 |  |
-| allpeliculasse | OK | 1 | 5358 |  |
-| gnulahd | OK | 1 | 4913 |  |
-| hackstore | OK | 1 | 3522 |  |
-| lamovie | OK | 1 | 5360 |  |
-| pelis182 | OK | 1 | 3052 |  |
-| pelisgo | OK | 1 | 4124 |  |
-| pelispanda | OK | 1 | 3634 |  |
-| xupalace | OK | 1 | 4437 |  |
-| animeav1 | OK | 0 | 2394 |  |
-| cinecalidad | OK | 0 | 29124 |  |
-| cinehdplus | OK | 0 | 23825 |  |
-| donghualife | OK | 0 | 2625 |  |
-| henaojara | OK | 0 | 4210 |  |
-| jkanime | OK | 0 | 3342 |  |
-| katanime | OK | 0 | 5361 |  |
-| latanime | OK | 0 | 1375 |  |
-| tiodonghua | OK | 0 | 2806 |  |
+| vidbolt | OK | 5 | 653 |  |
+| cuevana | OK | 4 | 7767 |  |
+| gnula | OK | 4 | 7800 |  |
+| areshd | OK | 2 | 8242 |  |
+| moviebox | OK | 2 | 3099 |  |
+| pelishax | OK | 2 | 3909 |  |
+| allcalidad | OK | 1 | 2344 |  |
+| allpeliculasse | OK | 1 | 1929 |  |
+| cinecalidad | OK | 1 | 19489 |  |
+| cinehdplus | OK | 1 | 7340 |  |
+| gnulahd | OK | 1 | 4074 |  |
+| hackstore | OK | 1 | 2008 |  |
+| lamovie | OK | 1 | 2696 |  |
+| pelis182 | OK | 1 | 1595 |  |
+| pelisgo | OK | 1 | 3169 |  |
+| pelispanda | OK | 1 | 1848 |  |
+| xupalace | OK | 1 | 2248 |  |
+| animeav1 | OK | 0 | 1168 |  |
+| donghualife | OK | 0 | 1546 |  |
+| henaojara | OK | 0 | 2346 |  |
+| jkanime | OK | 0 | 2349 |  |
+| katanime | OK | 0 | 2962 |  |
+| latanime | OK | 0 | 597 |  |
+| tiodonghua | OK | 0 | 1589 |  |
 
 ### Serie: Breaking Bad T1E1 (TMDB 1396)
 
-Total: 6 streams · duplicados eliminados: 1 · tiempo: 19241 ms
+Total: 6 streams · duplicados eliminados: 1 · tiempo: 28899 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| vidbolt | OK | 5 | 2095 |  |
-| areshd | OK | 2 | 6807 |  |
-| cinehdplus | OK | 2 | 10350 |  |
-| moviebox | OK | 2 | 2294 |  |
-| allcalidad | OK | 1 | 2035 |  |
-| allpeliculasse | OK | 1 | 1941 |  |
-| cinecalidad | OK | 1 | 13216 |  |
-| cuevana | OK | 1 | 3367 |  |
-| gnula | OK | 1 | 3368 |  |
-| hackstore | OK | 1 | 1786 |  |
-| lamovie | OK | 1 | 2470 |  |
-| pelis182 | OK | 1 | 2697 |  |
-| pelisgo | OK | 1 | 3142 |  |
-| pelishax | OK | 1 | 2412 |  |
-| pelispanda | OK | 1 | 1844 |  |
-| xupalace | OK | 1 | 2688 |  |
-| animeav1 | OK | 0 | 1433 |  |
-| donghualife | OK | 0 | 947 |  |
-| gnulahd | OK | 0 | 1198 |  |
-| henaojara | OK | 0 | 2398 |  |
-| jkanime | OK | 0 | 1368 |  |
-| katanime | OK | 0 | 1895 |  |
-| latanime | OK | 0 | 829 |  |
-| mundodonghua | OK | 0 | 1232 |  |
-| tiodonghua | OK | 0 | 2236 |  |
+| vidbolt | OK | 5 | 759 |  |
+| areshd | OK | 2 | 7231 |  |
+| cinehdplus | OK | 2 | 7643 |  |
+| moviebox | OK | 2 | 1758 |  |
+| allcalidad | OK | 1 | 2247 |  |
+| allpeliculasse | OK | 1 | 2590 |  |
+| cuevana | OK | 1 | 3925 |  |
+| gnula | OK | 1 | 3661 |  |
+| hackstore | OK | 1 | 1887 |  |
+| lamovie | OK | 1 | 2531 |  |
+| pelis182 | OK | 1 | 2555 |  |
+| pelisgo | OK | 1 | 2993 |  |
+| pelishax | OK | 1 | 2219 |  |
+| pelispanda | OK | 1 | 1866 |  |
+| animeav1 | OK | 0 | 1361 |  |
+| cinecalidad | OK | 0 | 22863 |  |
+| donghualife | OK | 0 | 826 |  |
+| gnulahd | OK | 0 | 1436 |  |
+| henaojara | OK | 0 | 2281 |  |
+| jkanime | OK | 0 | 1381 |  |
+| katanime | OK | 0 | 2090 |  |
+| latanime | OK | 0 | 856 |  |
+| mundodonghua | OK | 0 | 1970 |  |
+| tiodonghua | OK | 0 | 2155 |  |
+| xupalace | OK | 0 | 1474 |  |
 
 ### Anime: Attack on Titan T1E1 (TMDB 1429)
 
-Total: 11 streams · duplicados eliminados: 6 · tiempo: 22925 ms
+Total: 9 streams · duplicados eliminados: 5 · tiempo: 23991 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| animeav1 | OK | 11 | 8087 |  |
-| jkanime | OK | 8 | 3583 |  |
-| henaojara | OK | 5 | 8657 |  |
-| latanime | OK | 4 | 6715 |  |
-| vidbolt | OK | 3 | 1821 |  |
-| areshd | OK | 2 | 9069 |  |
-| katanime | OK | 2 | 16791 |  |
-| moviebox | OK | 2 | 3029 |  |
-| allcalidad | OK | 1 | 4449 |  |
-| cuevana | OK | 1 | 4993 |  |
-| gnula | OK | 1 | 5256 |  |
-| lamovie | OK | 1 | 3873 |  |
-| pelishax | OK | 1 | 2483 |  |
-| xupalace | OK | 1 | 4171 |  |
-| allpeliculasse | OK | 0 | 1103 |  |
-| cinecalidad | OK | 0 | 8972 |  |
-| cinehdplus | OK | 0 | 3293 |  |
-| donghualife | OK | 0 | 4694 |  |
-| gnulahd | OK | 0 | 1935 |  |
-| hackstore | OK | 0 | 5249 |  |
-| mundodonghua | OK | 0 | 1415 |  |
-| pelis182 | OK | 0 | 2189 |  |
-| pelisgo | OK | 0 | 4474 |  |
-| pelispanda | OK | 0 | 890 |  |
-| tiodonghua | OK | 0 | 3093 |  |
+| animeav1 | OK | 11 | 5921 |  |
+| jkanime | OK | 8 | 4450 |  |
+| henaojara | OK | 5 | 6543 |  |
+| latanime | OK | 4 | 4041 |  |
+| vidbolt | OK | 3 | 2341 |  |
+| areshd | OK | 2 | 6739 |  |
+| moviebox | OK | 2 | 1797 |  |
+| allcalidad | OK | 1 | 2425 |  |
+| cuevana | OK | 1 | 3989 |  |
+| gnula | OK | 1 | 3801 |  |
+| lamovie | OK | 1 | 2623 |  |
+| pelishax | OK | 1 | 2220 |  |
+| allpeliculasse | OK | 0 | 890 |  |
+| cinecalidad | OK | 0 | 15480 |  |
+| cinehdplus | OK | 0 | 1888 |  |
+| donghualife | OK | 0 | 3268 |  |
+| gnulahd | OK | 0 | 1855 |  |
+| hackstore | OK | 0 | 3207 |  |
+| katanime | OK | 0 | 18022 |  |
+| mundodonghua | OK | 0 | 1671 |  |
+| pelis182 | OK | 0 | 1565 |  |
+| pelisgo | OK | 0 | 4008 |  |
+| pelispanda | OK | 0 | 584 |  |
+| tiodonghua | OK | 0 | 2414 |  |
+| xupalace | OK | 0 | 1232 |  |
 
 ### Donghua: Perfect World T1E1 (TMDB 7120)
 
-Total: 6 streams · duplicados eliminados: 0 · tiempo: 12147 ms
+Total: 4 streams · duplicados eliminados: 0 · tiempo: 23572 ms
 
 | Proveedor | Consultados | Resultados | Tiempo (ms) | Error |
 |---|---|---|---|---|
-| mundodonghua | OK | 3 | 3533 |  |
-| tiodonghua | OK | 2 | 4353 |  |
-| donghualife | OK | 1 | 2262 |  |
-| vidbolt | OK | 1 | 10179 |  |
-| allcalidad | OK | 0 | 1189 |  |
-| allpeliculasse | OK | 0 | 660 |  |
-| animeav1 | OK | 0 | 697 |  |
-| areshd | OK | 0 | 685 |  |
-| cinecalidad | OK | 0 | 6089 |  |
-| cinehdplus | OK | 0 | 1939 |  |
-| cuevana | OK | 0 | 3283 |  |
-| gnula | OK | 0 | 656 |  |
-| gnulahd | OK | 0 | 1181 |  |
-| hackstore | OK | 0 | 2933 |  |
-| henaojara | OK | 0 | 1781 |  |
-| jkanime | OK | 0 | 535 |  |
-| katanime | OK | 0 | 4670 |  |
-| lamovie | OK | 0 | 2005 |  |
-| latanime | OK | 0 | 359 |  |
-| moviebox | OK | 0 | 1250 |  |
-| pelis182 | OK | 0 | 717 |  |
-| pelisgo | OK | 0 | 3443 |  |
+| mundodonghua | OK | 3 | 3581 |  |
+| tiodonghua | OK | 2 | 5619 |  |
+| donghualife | OK | 1 | 1882 |  |
+| vidbolt | OK | 1 | 2166 |  |
+| allcalidad | OK | 0 | 1423 |  |
+| allpeliculasse | OK | 0 | 735 |  |
+| animeav1 | OK | 0 | 725 |  |
+| areshd | OK | 0 | 539 |  |
+| cinecalidad | OK | 0 | 17262 |  |
+| cinehdplus | OK | 0 | 1725 |  |
+| cuevana | OK | 0 | 2905 |  |
+| gnula | OK | 0 | 541 |  |
+| gnulahd | OK | 0 | 1148 |  |
+| hackstore | OK | 0 | 2737 |  |
+| henaojara | OK | 0 | 1664 |  |
+| jkanime | OK | 0 | 601 |  |
+| katanime | OK | 0 | 2678 |  |
+| lamovie | OK | 0 | 1934 |  |
+| latanime | OK | 0 | 397 |  |
+| moviebox | OK | 0 | 1188 |  |
+| pelis182 | OK | 0 | 661 |  |
+| pelisgo | OK | 0 | 3384 |  |
 | pelishax | OK | 0 | 203 |  |
-| pelispanda | OK | 0 | 871 |  |
-| xupalace | OK | 0 | 973 |  |
+| pelispanda | OK | 0 | 812 |  |
+| xupalace | OK | 0 | 791 |  |
 
 ## Pruebas pendientes (requieren dispositivo o despliegue)
 
