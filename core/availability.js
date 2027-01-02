@@ -49,6 +49,7 @@ async function filterRokuStreams(streams, opts) {
   const firstOnly = options.firstOnly === true;
   const maxChecks = Math.max(1, Number(options.maxChecks || 40));
   const kept = [];
+  const diagnostics = Array.isArray(options.diagnostics) ? options.diagnostics : null;
   let cursor = 0;
   let found = false;
 
@@ -56,10 +57,48 @@ async function filterRokuStreams(streams, opts) {
     while ((!firstOnly || !found) && cursor < list.length && cursor < maxChecks) {
       const stream = list[cursor++];
       if (!stream || !stream.url) continue;
-      const format = stream._jincho && stream._jincho.roku && stream._jincho.roku.format;
-      if (format && !['hls', 'mp4'].includes(format)) continue;
+      const roku = stream._jincho && stream._jincho.roku ? stream._jincho.roku : {};
+      const format = roku.format || 'unknown';
+      if (format && !['hls', 'mp4'].includes(format)) {
+        if (diagnostics) diagnostics.push({
+          provider: stream.name || stream._jincho && stream._jincho.providerId || 'unknown',
+          title: stream.title || '',
+          format,
+          accepted: false,
+          reason: 'Formato fuera del perfil estricto HLS/MP4',
+          probe: null
+        });
+        continue;
+      }
       const probe = await probeRoku(stream.url, {}, Number((opts && opts.timeoutMs) || PROBE_TIMEOUT_MS));
-      if (strictProbePasses(stream, probe)) {
+      const accepted = strictProbePasses(stream, probe);
+      let reason = 'Cadena verificada: HLS/MP4 compatible';
+      if (!probe || !probe.ok) reason = probe && probe.error ? String(probe.error) : 'No se pudo verificar la cadena de reproducción';
+      else if (probe.mode !== 'none') reason = 'Requiere cabeceras HTTP';
+      else if (probe.codecRestricted) reason = 'Codec restringido (HEVC/AV1)';
+      else if (probe.kind === 'hls') {
+        const codecs = String(probe.codec || '');
+        if (!/(?:^|[,\\s])avc1(?:\\.|[,\\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AVC/H.264 explícito';
+        else if (!/(?:^|[,\\s])mp4a(?:\\.|[,\\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AAC explícito';
+      } else if (probe.kind === 'mp4' && !hasKnownMp4Codecs(stream)) reason = 'MP4 sin codecs H.264/AAC identificados en metadatos';
+      else if (!['hls', 'mp4'].includes(String(probe.kind || '').toLowerCase())) reason = 'Tipo de recurso no admitido: ' + String(probe.kind || 'desconocido');
+      if (diagnostics) diagnostics.push({
+        provider: stream.name || stream._jincho && stream._jincho.providerId || 'unknown',
+        title: stream.title || '',
+        format,
+        accepted,
+        reason,
+        probe: {
+          ok: Boolean(probe && probe.ok),
+          status: probe && probe.status || 0,
+          contentType: probe && probe.contentType || '',
+          kind: probe && probe.kind || 'unknown',
+          mode: probe && probe.mode || 'none',
+          codec: probe && probe.codec || null,
+          codecRestricted: Boolean(probe && probe.codecRestricted)
+        }
+      });
+      if (accepted) {
         kept.push(stream);
         found = true;
       }
