@@ -44,13 +44,16 @@ function strictProbePasses(stream, probe) {
 
 async function filterRokuStreams(streams, opts) {
   const list = Array.isArray(streams) ? streams : [];
-  const concurrency = Math.max(1, Number((opts && opts.concurrency) || PROBE_CONCURRENCY));
+  const options = opts || {};
+  const concurrency = Math.max(1, Number(options.concurrency || PROBE_CONCURRENCY));
+  const firstOnly = options.firstOnly === true;
+  const maxChecks = Math.max(1, Number(options.maxChecks || 40));
   const kept = [];
   let cursor = 0;
   let found = false;
 
   async function worker() {
-    while (!found && cursor < list.length) {
+    while ((!firstOnly || !found) && cursor < list.length && cursor < maxChecks) {
       const stream = list[cursor++];
       if (!stream || !stream.url) continue;
       const format = stream._jincho && stream._jincho.roku && stream._jincho.roku.format;
@@ -97,7 +100,8 @@ async function checkOne(meta, opts) {
       });
       const compatible = await filterRokuStreams(result.streams, {
         concurrency: PROBE_CONCURRENCY,
-        timeoutMs: PROBE_TIMEOUT_MS
+        timeoutMs: PROBE_TIMEOUT_MS,
+        firstOnly: true
       });
       const available = compatible.length > 0;
       cache.set(key, available, available ? 45 * 60 * 1000 : 10 * 60 * 1000);
