@@ -34,6 +34,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   const { dedupe, dedupeKey } = require('../core/deduplicator');
   const lang = require('../core/language-filter');
   const roku = require('../core/roku-validator');
+  const { normalizeStream } = require('../core/result-normalizer');
   const { safeRun } = require('../core/error-handler');
   const { renderPage } = require('../src/ui');
 
@@ -84,6 +85,21 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   });
 
   out('\n== 3. Unitarias: deduplicacion, idioma, Roku, errores ==');
+  await check('Normalizador', 'conserva Referer explícito y combina cabeceras proxy', () => {
+    const s = normalizeStream({
+      url: 'https://cdn.example.com/master.m3u8',
+      referer: 'https://player.example/watch/123',
+      behaviorHints: { proxyHeaders: { request: { Origin: 'https://player.example', 'X-Test': 'proxy' } } },
+      headers: { 'User-Agent': 'JinchoTest/1.0' }
+    }, { id: 'test', name: 'Test', category: 'movies-series', version: '1.0.0' }, {});
+    const h = s && s.behaviorHints && s.behaviorHints.proxyHeaders && s.behaviorHints.proxyHeaders.request;
+    assert(h && h.Referer === 'https://player.example/watch/123', 'no conservó raw.referer');
+    assert(h.Origin === 'https://player.example' && h['X-Test'] === 'proxy', 'no conservó proxyHeaders');
+    assert(h['User-Agent'] === 'JinchoTest/1.0', 'no conservó raw.headers');
+    const invalid = normalizeStream({ url: 'https://cdn.example.com/a.m3u8', referer: 'javascript:alert(1)' }, { id: 'test', name: 'Test' }, {});
+    assert(!invalid.behaviorHints.proxyHeaders, 'aceptó un Referer no HTTP(S)');
+    return 'Referer + Origin + proxy headers; Referer inválido rechazado';
+  });
   await check('Deduplicador', 'elimina URLs duplicadas y conserva la primera', () => {
     const list = [
       { url: 'https://cdn.example.com/a/master.m3u8?t=1', name: 'uno' },
