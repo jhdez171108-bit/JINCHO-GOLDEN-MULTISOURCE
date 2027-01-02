@@ -185,15 +185,30 @@ async function handleStream(params) {
   // Entregar únicamente enlaces directos comprobados sin cabeceras privadas y con
   // codecs identificables como compatibles. Nunca devolver streams B/C/D por respaldo.
   const beforeRokuFilter = result.streams.length;
+  const rokuDiagnostics = [];
   result.streams = await availability.filterRokuStreams(result.streams, {
     concurrency: Number(process.env.ROKU_STREAM_PROBE_CONCURRENCY || 5),
-    timeoutMs: Number(process.env.ROKU_STREAM_PROBE_MS || 2500)
+    timeoutMs: Number(process.env.ROKU_STREAM_PROBE_MS || 2500),
+    diagnostics: rokuDiagnostics,
+    maxChecks: 40
   });
+  const rejectionReasons = {};
+  for (const item of rokuDiagnostics) {
+    if (item.accepted) continue;
+    rejectionReasons[item.reason] = (rejectionReasons[item.reason] || 0) + 1;
+  }
   result.report = {
     ...result.report,
     resolved,
     strictRoku: true,
     rokuFiltered: beforeRokuFilter - result.streams.length,
+    rokuDiagnostics: {
+      checked: rokuDiagnostics.length,
+      accepted: rokuDiagnostics.filter((item) => item.accepted).length,
+      rejected: rokuDiagnostics.filter((item) => !item.accepted).length,
+      rejectionReasons,
+      items: rokuDiagnostics
+    },
     config: { providers: cfg.p ? cfg.p.length : 'default', allowOther: cfg.other === true, validate: cfg.validate === true }
   };
   return result;
