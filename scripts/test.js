@@ -35,6 +35,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
   const lang = require('../core/language-filter');
   const roku = require('../core/roku-validator');
   const { normalizeStream } = require('../core/result-normalizer');
+  const { extractMediaUrls, resolveVidsStStream } = require('../core/vidsst-resolver');
   const { safeRun } = require('../core/error-handler');
   const { renderPage } = require('../src/ui');
 
@@ -100,6 +101,23 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(!invalid.behaviorHints.proxyHeaders, 'aceptó un Referer no HTTP(S)');
     return 'Referer + Origin + proxy headers; Referer inválido rechazado';
   });
+  await check('VIDS.ST', 'extrae solo URLs HTTPS HLS/MP4 visibles en HTML público', () => {
+    const html = '<video><source src="https://cdn.example.org/movie/master.m3u8?token=abc"></video>' +
+      '<script>var file = "http://inseguro.example/movie.mp4";</script>' +
+      '<script>var poster = "https://cdn.example.org/poster.jpg";</script>';
+    const urls = extractMediaUrls(html);
+    assert(urls.length === 1 && urls[0] === 'https://cdn.example.org/movie/master.m3u8?token=abc',
+      'extracción incorrecta: ' + JSON.stringify(urls));
+    return 'HLS HTTPS detectado; HTTP y JPG descartados';
+  });
+
+  await check('VIDS.ST', 'no altera enlaces de otros hosts', async () => {
+    const original = { url: 'https://cdn.example.org/master.m3u8', title: 'Prueba' };
+    const resolved = await resolveVidsStStream(original);
+    assert(resolved === original, 'modificó stream ajeno a VIDS.ST');
+    return 'stream externo conservado sin cambios';
+  });
+
   await check('Deduplicador', 'elimina URLs duplicadas y conserva la primera', () => {
     const list = [
       { url: 'https://cdn.example.com/a/master.m3u8?t=1', name: 'uno' },
