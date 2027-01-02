@@ -27,7 +27,15 @@ function hasKnownMp4Codecs(stream) {
 }
 
 function strictProbePasses(stream, probe) {
-  if (!probe || !probe.ok || probe.mode !== 'none' || probe.codecRestricted) return false;
+  if (!probe || !probe.ok || probe.codecRestricted) return false;
+  // Stremio/Nuvio pueden transportar cabeceras de solicitud mediante
+  // behaviorHints.proxyHeaders.request. Solo considerar este modo si las
+  // cabeceras están realmente presentes en el stream que se devolverá.
+  const requestHeaders = stream && stream.behaviorHints &&
+    stream.behaviorHints.proxyHeaders && stream.behaviorHints.proxyHeaders.request;
+  const headersUsable = probe.mode === 'none' ||
+    (probe.mode === 'headers' && requestHeaders && Object.keys(requestHeaders).length > 0);
+  if (!headersUsable) return false;
   const kind = String(probe.kind || '').toLowerCase();
   if (kind === 'hls') {
     // Solo HLS con CODECS explícitos AVC + AAC. Si el proveedor no publica codecs,
@@ -66,7 +74,7 @@ async function filterRokuStreams(streams, opts) {
       const accepted = strictProbePasses(stream, probe);
       let reason = 'Cadena verificada: HLS/MP4 compatible';
       if (!probe || !probe.ok) reason = probe && probe.error ? String(probe.error) : 'No se pudo verificar la cadena de reproducción';
-      else if (probe.mode !== 'none') reason = 'Requiere cabeceras HTTP';
+      else if (probe.mode === 'headers' && !(stream.behaviorHints && stream.behaviorHints.proxyHeaders && stream.behaviorHints.proxyHeaders.request && Object.keys(stream.behaviorHints.proxyHeaders.request).length)) reason = 'Requiere cabeceras HTTP no disponibles en el stream';
       else if (probe.codecRestricted) reason = 'Codec restringido (HEVC/AV1)';
       else if (probe.kind === 'hls') {
         const codecs = String(probe.codec || '');
