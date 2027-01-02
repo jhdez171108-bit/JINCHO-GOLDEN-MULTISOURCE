@@ -1,6 +1,6 @@
 {
   "name": "jincho-golden-multisource",
-  "version": "1.13.1",
+  "version": "1.14.0",
   "private": true,
   "description": "Addon Stremio/Nuvio multiscraper (32 proveedores latinos: peliculas, series, anime y donghua) con clasificacion de compatibilidad Roku OS.",
   "main": "api/index.js",
