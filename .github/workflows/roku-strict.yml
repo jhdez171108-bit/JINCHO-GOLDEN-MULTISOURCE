@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [fix/roku-strict-catalog-filter]
+    branches: [fix/roku-1.14-strict-playback]
 
 jobs:
   roku-strict:
@@ -20,8 +20,13 @@ jobs:
         run: |
           node --check core/availability.js
           node --check core/roku-validator.js
+          node --check core/provider-manager.js
+          node --check core/vidsst-resolver.js
           node --check src/router.js
           node --check src/addon.js
+          node --check scripts/test.js
           node --check scripts/test-roku-strict.js
       - name: Run strict Roku policy tests
         run: npm run test:roku
+      - name: Run project regression suite
+        run: npm test
