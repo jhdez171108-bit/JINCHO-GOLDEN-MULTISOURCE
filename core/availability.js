@@ -78,8 +78,8 @@ async function filterRokuStreams(streams, opts) {
       else if (probe.codecRestricted) reason = 'Codec restringido (HEVC/AV1)';
       else if (probe.kind === 'hls') {
         const codecs = String(probe.codec || '');
-        if (!/(?:^|[,\\s])avc1(?:\\.|[,\\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AVC/H.264 explícito';
-        else if (!/(?:^|[,\\s])mp4a(?:\\.|[,\\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AAC explícito';
+        if (!/(?:^|[,\s])avc1(?:\.|[,\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AVC/H.264 explícito';
+        else if (!/(?:^|[,\s])mp4a(?:\.|[,\s]|$)/i.test(codecs)) reason = 'Manifiesto HLS sin codec AAC explícito';
       } else if (probe.kind === 'mp4' && !hasKnownMp4Codecs(stream)) reason = 'MP4 sin codecs H.264/AAC identificados en metadatos';
       else if (!['hls', 'mp4'].includes(String(probe.kind || '').toLowerCase())) reason = 'Tipo de recurso no admitido: ' + String(probe.kind || 'desconocido');
       if (diagnostics) diagnostics.push({
