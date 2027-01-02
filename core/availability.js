@@ -10,7 +10,7 @@ const { TtlCache } = require('./cache');
 const cache = new TtlCache({ ttlMs: 45 * 60 * 1000, maxEntries: 5000 });
 const inflight = new Map();
 const PROVIDER_TIMEOUT_MS = Number(process.env.ROKU_FILTER_PROVIDER_TIMEOUT_MS || 3500);
-const PROBE_TIMEOUT_MS = Number(process.env.ROKU_FILTER_PROBE_MS || 2500);
+const PROBE_TIMEOUT_MS = Number(process.env.ROKU_FILTER_PROBE_MS || 3500);
 const TITLE_CONCURRENCY = Math.max(1, Number(process.env.ROKU_FILTER_TITLE_CONCURRENCY || 4));
 const PROBE_CONCURRENCY = Math.max(1, Number(process.env.ROKU_FILTER_PROBE_CONCURRENCY || 5));
 
@@ -95,7 +95,8 @@ async function filterRokuStreams(streams, opts) {
           kind: probe && probe.kind || 'unknown',
           mode: probe && probe.mode || 'none',
           codec: probe && probe.codec || null,
-          codecRestricted: Boolean(probe && probe.codecRestricted)
+          codecRestricted: Boolean(probe && probe.codecRestricted),
+          attempts: probe && Array.isArray(probe.attempts) ? probe.attempts : []
         }
       });
       if (accepted) {
