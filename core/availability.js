@@ -59,18 +59,10 @@ async function filterRokuStreams(streams, opts) {
       if (!stream || !stream.url) continue;
       const roku = stream._jincho && stream._jincho.roku ? stream._jincho.roku : {};
       const format = roku.format || 'unknown';
-      if (format && !['hls', 'mp4'].includes(format)) {
-        if (diagnostics) diagnostics.push({
-          provider: stream.name || stream._jincho && stream._jincho.providerId || 'unknown',
-          title: stream.title || '',
-          format,
-          accepted: false,
-          reason: 'Formato fuera del perfil estricto HLS/MP4',
-          probe: null
-        });
-        continue;
-      }
-      const probe = await probeRoku(stream.url, {}, Number((opts && opts.timeoutMs) || PROBE_TIMEOUT_MS));
+      // La clasificacion inicial de un proveedor puede ser "unknown" o "html"
+      // aunque la URL redirija a un manifiesto/archivo directo. No rechazar por
+      // metadatos: inspeccionar la cadena HTTP real y decidir solo por su resultado.
+      const probe = await probeRoku(stream.url, roku.headers || {}, Number((opts && opts.timeoutMs) || PROBE_TIMEOUT_MS));
       const accepted = strictProbePasses(stream, probe);
       let reason = 'Cadena verificada: HLS/MP4 compatible';
       if (!probe || !probe.ok) reason = probe && probe.error ? String(probe.error) : 'No se pudo verificar la cadena de reproducción';
