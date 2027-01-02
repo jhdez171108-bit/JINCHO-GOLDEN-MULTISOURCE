@@ -6,6 +6,7 @@ const manager = require('../core/provider-manager');
 const { resolveTmdb } = require('../core/tmdb');
 const { validateAvailability, CLASS } = require('../core/roku-validator');
 const catalog = require('../core/catalog');
+const availability = require('../core/availability');
 
 const ADDON_ID = 'com.jincho.goldenmultisource';
 const CATEGORY_LABELS = {
@@ -151,7 +152,10 @@ async function handleStream(params) {
     episode: parsed.episode,
     enabled: enabledFromConfig(cfg),
     allowOther: cfg.other === true,
-    preferCode: cfg.prefer || null
+    preferCode: cfg.prefer || null,
+    // La validación estricta se realiza abajo, sin confiar en la clasificación heurística.
+    verify: false,
+    rokuOnly: false
   });
   if (cfg.validate === true && result.streams.length) {
     const limit = Math.min(result.streams.length, 24);
@@ -177,7 +181,21 @@ async function handleStream(params) {
     }
     result.streams.sort(manager.compareStreams);
   }
-  result.report = { ...result.report, resolved, config: { providers: cfg.p ? cfg.p.length : 'default', allowOther: cfg.other === true, validate: cfg.validate === true } };
+
+  // Entregar únicamente enlaces directos comprobados sin cabeceras privadas y con
+  // codecs identificables como compatibles. Nunca devolver streams B/C/D por respaldo.
+  const beforeRokuFilter = result.streams.length;
+  result.streams = await availability.filterRokuStreams(result.streams, {
+    concurrency: Number(process.env.ROKU_STREAM_PROBE_CONCURRENCY || 5),
+    timeoutMs: Number(process.env.ROKU_STREAM_PROBE_MS || 2500)
+  });
+  result.report = {
+    ...result.report,
+    resolved,
+    strictRoku: true,
+    rokuFiltered: beforeRokuFilter - result.streams.length,
+    config: { providers: cfg.p ? cfg.p.length : 'default', allowOther: cfg.other === true, validate: cfg.validate === true }
+  };
   return result;
 }
 
