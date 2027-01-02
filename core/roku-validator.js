@@ -238,11 +238,44 @@ async function fetchText(url, headers, timeoutMs, range) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const hdrs = Object.assign({ Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' }, range ? { Range: range } : {}, headers || {});
+    const hdrs = Object.assign(
+      { Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' },
+      range ? { Range: range } : {},
+      headers || {}
+    );
     const res = await fetch(url, { method: 'GET', headers: hdrs, redirect: 'follow', signal: ctrl.signal });
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
-    let text = '';
-    try { text = range ? (await res.text()).slice(0, 400) : await res.text(); } catch (e) { /* cuerpo opcional */ }
+    // Nunca descargar un MP4 completo para validar disponibilidad. Leer como máximo 64 KiB
+    // del manifiesto/archivo y cancelar el resto del cuerpo.
+    const chunks = [];
+    let total = 0;
+    const maxBytes = range ? 4096 : 65536;
+    try {
+      if (res.body && typeof res.body.getReader === 'function') {
+        const reader = res.body.getReader();
+        while (total < maxBytes) {
+          const part = await reader.read();
+          if (part.done) break;
+          const value = part.value;
+          const take = value.byteLength > maxBytes - total ? value.subarray(0, maxBytes - total) : value;
+          chunks.push(take);
+          total += take.byteLength;
+          if (take.byteLength < value.byteLength || total >= maxBytes) {
+            try { await reader.cancel(); } catch (e) { /* ya cerrado */ }
+            break;
+          }
+        }
+      } else {
+        const buffer = await res.arrayBuffer();
+        chunks.push(new Uint8Array(buffer.slice(0, maxBytes)));
+        total = Math.min(buffer.byteLength, maxBytes);
+      }
+    } catch (e) { /* un cuerpo parcial puede bastar para clasificar */ }
+    const joined = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { joined.set(chunk, offset); offset += chunk.byteLength; }
+    const decoded = new TextDecoder('utf-8', { fatal: false }).decode(joined);
+    const text = range ? decoded.slice(0, 400) : decoded;
     return { ok: res.status >= 200 && res.status < 400, status: res.status, contentType, text: String(text || ''), finalUrl: res.url || url };
   } catch (err) {
     return { ok: false, status: 0, contentType: '', text: '', error: err && err.name ? err.name : String(err && err.message ? err.message : err) };
