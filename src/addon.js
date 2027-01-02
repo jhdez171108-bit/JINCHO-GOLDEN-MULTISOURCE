@@ -146,6 +146,9 @@ async function handleStream(params) {
   }
   if (!resolved) return { streams: [], report: { resolved: false } };
   const result = await manager.search({
+    // Scrapers with several extraction hops (Cuevana/Gnula/Areshd) need a
+    // bounded window above the old 6.5s ceiling; providers still run in parallel.
+    timeoutMs: Number(process.env.STREAM_PROVIDER_TIMEOUT_MS || 12000),
     tmdbId: resolved.tmdbId,
     type: parsed.type,
     season: parsed.season,
@@ -188,7 +191,7 @@ async function handleStream(params) {
   const rokuDiagnostics = [];
   result.streams = await availability.filterRokuStreams(result.streams, {
     concurrency: Number(process.env.ROKU_STREAM_PROBE_CONCURRENCY || 5),
-    timeoutMs: Number(process.env.ROKU_STREAM_PROBE_MS || 2500),
+    timeoutMs: Number(process.env.ROKU_STREAM_PROBE_MS || 3500),
     diagnostics: rokuDiagnostics,
     maxChecks: 40
   });
