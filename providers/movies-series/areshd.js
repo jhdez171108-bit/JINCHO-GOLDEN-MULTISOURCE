@@ -1520,17 +1520,29 @@ async function resolverLigero(url, referer) {
   if (/\.(m3u8|mp4)(\?|#|$)/i.test(u)) return enlace(u, nombreServidor(u), referer ? { Referer: referer, 'User-Agent': UA } : { 'User-Agent': UA });
   const h = dominio(u);
   const servidor = LIGEROS.find(([patron]) => patron.test(h));
-  if (!servidor) return [];
   let salida = [];
-  try {
-    salida = await servidor[2](u, referer);
-  } catch (e) {
-    salida = [];
+  if (servidor) {
+    try {
+      salida = await servidor[2](u, referer);
+    } catch (e) {
+      salida = [];
+      anotar(`Resolutor ligero ${servidor[1]}: ${e && e.message ? e.message : 'error'}`);
+    }
+    for (const s of salida) {
+      s.servidor = servidor[1];
+      if (!s.calidad) s.calidad = calidadUrlset(s.url);
+      if (!s.calidad && restante() > 15000) s.calidad = await calidadHls(s.url, s.headers);
+    }
+    if (salida.length) return salida;
+    anotar(`Resolutor ligero sin resultado para ${servidor[1]}; probando resolutor completo`);
+  } else {
+    anotar(`Servidor no incluido en resolutores ligeros: ${h}; probando resolutor completo`);
   }
-  for (const s of salida) {
-    s.servidor = servidor[1];
-    if (!s.calidad) s.calidad = calidadUrlset(s.url);
-    if (!s.calidad && restante() > 15000) s.calidad = await calidadHls(s.url, s.headers);
+  try {
+    salida = await resolver(u, referer, 0);
+  } catch (e) {
+    anotar(`Resolutor completo: ${e && e.message ? e.message : 'error'}`);
+    salida = [];
   }
   return salida;
 }
