@@ -352,18 +352,42 @@ async function runChain(url, headers, timeoutMs) {
 }
 
 // Verificacion Roku real y profunda: sin cabeceras (clase A) y, si falla, con las del proveedor (clase B).
+function isTransientProbeFailure(result) {
+  if (!result || result.ok) return false;
+  const status = Number(result.status || 0);
+  return status === 0 || status === 408 || status === 425 || status === 429 || status >= 500 ||
+    /AbortError|TimeoutError|timeout|timed out|network/i.test(String(result.error || ''));
+}
+
+// Verificación escalonada: primero sin cabeceras, después con las originales
+// del proveedor y un único reintento ante fallos transitorios. No inventa headers.
 async function probeRoku(url, headers, timeoutMs) {
-  const opts = timeoutMs || 4000;
+  const opts = Math.max(1500, Number(timeoutMs) || 4000);
   const h = headers || {};
   const hasHeaders = Object.keys(h).length > 0;
+  const attempts = [];
   const noH = await runChain(url, {}, opts);
-  if (noH.ok) return Object.assign({ mode: 'none' }, noH);
+  attempts.push({ mode: 'none', ok: Boolean(noH.ok), status: noH.status || 0, error: noH.error || null });
+  if (noH.ok) return Object.assign({ mode: 'none', attempts }, noH);
   if (hasHeaders) {
     const withH = await runChain(url, h, opts);
-    if (withH.ok) return Object.assign({ mode: 'headers' }, withH);
-    return Object.assign({ mode: 'headers' }, withH);
+    attempts.push({ mode: 'headers', ok: Boolean(withH.ok), status: withH.status || 0, error: withH.error || null });
+    if (withH.ok) return Object.assign({ mode: 'headers', attempts }, withH);
+    if (isTransientProbeFailure(withH)) {
+      const retryTimeout = Math.min(5000, Math.max(opts, Math.round(opts * 1.5)));
+      const retry = await runChain(url, h, retryTimeout);
+      attempts.push({ mode: 'headers-retry', timeoutMs: retryTimeout, ok: Boolean(retry.ok), status: retry.status || 0, error: retry.error || null });
+      return Object.assign({ mode: 'headers', attempts }, retry);
+    }
+    return Object.assign({ mode: 'headers', attempts }, withH);
   }
-  return Object.assign({ mode: 'none' }, noH);
+  if (isTransientProbeFailure(noH)) {
+    const retryTimeout = Math.min(5000, Math.max(opts, Math.round(opts * 1.5)));
+    const retry = await runChain(url, {}, retryTimeout);
+    attempts.push({ mode: 'none-retry', timeoutMs: retryTimeout, ok: Boolean(retry.ok), status: retry.status || 0, error: retry.error || null });
+    return Object.assign({ mode: 'none', attempts }, retry);
+  }
+  return Object.assign({ mode: 'none', attempts }, noH);
 }
 
 // Aplica el resultado del probe al stream: A = cadena completa sin cabeceras y codec compatible (H.264/AAC);
