@@ -83,7 +83,13 @@ async function callProvider(provider, ctx) {
   const fn = mod.getStreams || (mod.default && mod.default.getStreams);
   const value = await fn.call(mod, ctx.tmdbId, ctx.type, ctx.season, ctx.episode);
   if (!Array.isArray(value)) return [];
-  return value.filter((v) => v && typeof v === 'object' && typeof v.url === 'string');
+  const streams = value.filter((v) => v && typeof v === 'object' && typeof v.url === 'string');
+  // Si un proveedor entrega una página pública VIDS.ST, intenta resolver
+  // únicamente el HLS/MP4 explícitamente publicado en su HTML.
+  // Las páginas bloqueadas o que requieren autenticación se descartan.
+  const { resolveVidsStStream } = require('./vidsst-resolver');
+  const resolved = await Promise.all(streams.map(resolveVidsStStream));
+  return resolved.filter(Boolean);
 }
 
 async function search(req) {
