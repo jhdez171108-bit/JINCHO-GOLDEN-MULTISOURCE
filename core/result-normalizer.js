@@ -37,7 +37,22 @@ function normalizeStream(raw, provider, context) {
   const language = inferLanguage(raw);
   const providerName = provider && provider.name ? provider.name : 'Proveedor';
   const proxyHeaders = raw.behaviorHints && raw.behaviorHints.proxyHeaders ? raw.behaviorHints.proxyHeaders : null;
-  const headers = raw.headers || (proxyHeaders && proxyHeaders.request) || null;
+  const proxyRequestHeaders = proxyHeaders && proxyHeaders.request && typeof proxyHeaders.request === 'object'
+    ? proxyHeaders.request
+    : {};
+  const rawHeaders = raw.headers && typeof raw.headers === 'object' && !Array.isArray(raw.headers)
+    ? raw.headers
+    : {};
+  const headers = { ...proxyRequestHeaders, ...rawHeaders };
+  // Algunos proveedores entregan el Referer por separado. Conservarlo para el
+  // reproductor Roku sin inventar cabeceras ni aceptar valores que no sean URL HTTP(S).
+  if (!Object.keys(headers).some((key) => key.toLowerCase() === 'referer') && raw.referer) {
+    try {
+      const referer = new URL(String(raw.referer));
+      if (referer.protocol === 'http:' || referer.protocol === 'https:') headers.Referer = referer.toString();
+    } catch (e) { /* Referer inválido: se ignora */ }
+  }
+  const hasHeaders = Object.keys(headers).length > 0;
 
   const stream = {
     name: `JINCHO • ${providerName}`,
@@ -50,7 +65,7 @@ function normalizeStream(raw, provider, context) {
       if (v !== undefined && v !== null) stream.behaviorHints[k] = v;
     }
   }
-  if (headers && !stream.behaviorHints.proxyHeaders) stream.behaviorHints.proxyHeaders = { request: headers };
+  if (hasHeaders) stream.behaviorHints.proxyHeaders = { request: headers };
   const needsProxy = Boolean(stream.behaviorHints.proxyHeaders && Object.keys(stream.behaviorHints.proxyHeaders.request || {}).length);
   if (needsProxy) stream.behaviorHints.notWebReady = true;
   stream.behaviorHints.bingeGroup = `jincho-${provider && provider.id ? provider.id : 'generic'}-${quality.label}`;

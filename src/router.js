@@ -7,7 +7,6 @@ const manager = require('../core/provider-manager');
 const ui = require('./ui');
 const catalog = require('../core/catalog');
 const monitor = require('../core/monitor');
-const availability = require('../core/availability');
 
 const ROOT = path.join(__dirname, '..');
 const MIME = {
@@ -128,14 +127,11 @@ async function handleInner(request) {
     for (const [k, v] of query.entries()) extra[k] = v;
     try {
       let metas = await catalog.getCatalog(type, catalogId, extra);
-      const cfg = cfgSegment ? addon.decodeConfig(cfgSegment) : {};
-      const ua = String((req.headers && (req.headers['user-agent'] || req.headers['User-Agent'])) || '');
-      const qRoku = query.has('roku') ? !/^(0|false|no)$/i.test(String(query.get('roku') || '1')) : null;
-      const wantRoku = qRoku !== null ? qRoku : cfg.roku !== false;
-      if (wantRoku && metas.length) {
-        const filtered = await availability.filterAvailable(type, metas);
-        metas = filtered.metas;
-      }
+      const cfg = cfgSegment ? addon.decodeConfig(cfgSegment) : parseQueryConfig(query);
+      // El catálogo de metadatos permanece completo. La validación estricta
+      // de Roku se aplica exclusivamente al resolver streams en /stream, para
+      // evitar ocultar películas/series/anime por fallos temporales de proveedores.
+      // Se conserva cfg para que /stream respete los proveedores seleccionados.
       return send(200, { metas }, null, { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400' });
     } catch (err) {
       return send(200, { metas: [], report: { error: String(err && err.message ? err.message : err) } });

@@ -238,11 +238,44 @@ async function fetchText(url, headers, timeoutMs, range) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const hdrs = Object.assign({ Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' }, range ? { Range: range } : {}, headers || {});
+    const hdrs = Object.assign(
+      { Accept: '*/*', 'User-Agent': 'Roku/DVP-12.5 (12.5.0.4178-46)' },
+      range ? { Range: range } : {},
+      headers || {}
+    );
     const res = await fetch(url, { method: 'GET', headers: hdrs, redirect: 'follow', signal: ctrl.signal });
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
-    let text = '';
-    try { text = range ? (await res.text()).slice(0, 400) : await res.text(); } catch (e) { /* cuerpo opcional */ }
+    // Nunca descargar un MP4 completo para validar disponibilidad. Leer como máximo 64 KiB
+    // del manifiesto/archivo y cancelar el resto del cuerpo.
+    const chunks = [];
+    let total = 0;
+    const maxBytes = range ? 4096 : 65536;
+    try {
+      if (res.body && typeof res.body.getReader === 'function') {
+        const reader = res.body.getReader();
+        while (total < maxBytes) {
+          const part = await reader.read();
+          if (part.done) break;
+          const value = part.value;
+          const take = value.byteLength > maxBytes - total ? value.subarray(0, maxBytes - total) : value;
+          chunks.push(take);
+          total += take.byteLength;
+          if (take.byteLength < value.byteLength || total >= maxBytes) {
+            try { await reader.cancel(); } catch (e) { /* ya cerrado */ }
+            break;
+          }
+        }
+      } else {
+        const buffer = await res.arrayBuffer();
+        chunks.push(new Uint8Array(buffer.slice(0, maxBytes)));
+        total = Math.min(buffer.byteLength, maxBytes);
+      }
+    } catch (e) { /* un cuerpo parcial puede bastar para clasificar */ }
+    const joined = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { joined.set(chunk, offset); offset += chunk.byteLength; }
+    const decoded = new TextDecoder('utf-8', { fatal: false }).decode(joined);
+    const text = range ? decoded.slice(0, 400) : decoded;
     return { ok: res.status >= 200 && res.status < 400, status: res.status, contentType, text: String(text || ''), finalUrl: res.url || url };
   } catch (err) {
     return { ok: false, status: 0, contentType: '', text: '', error: err && err.name ? err.name : String(err && err.message ? err.message : err) };
@@ -319,18 +352,42 @@ async function runChain(url, headers, timeoutMs) {
 }
 
 // Verificacion Roku real y profunda: sin cabeceras (clase A) y, si falla, con las del proveedor (clase B).
+function isTransientProbeFailure(result) {
+  if (!result || result.ok) return false;
+  const status = Number(result.status || 0);
+  return status === 0 || status === 408 || status === 425 || status === 429 || status >= 500 ||
+    /AbortError|TimeoutError|timeout|timed out|network/i.test(String(result.error || ''));
+}
+
+// Verificación escalonada: primero sin cabeceras, después con las originales
+// del proveedor y un único reintento ante fallos transitorios. No inventa headers.
 async function probeRoku(url, headers, timeoutMs) {
-  const opts = timeoutMs || 4000;
+  const opts = Math.max(1500, Number(timeoutMs) || 4000);
   const h = headers || {};
   const hasHeaders = Object.keys(h).length > 0;
+  const attempts = [];
   const noH = await runChain(url, {}, opts);
-  if (noH.ok) return Object.assign({ mode: 'none' }, noH);
+  attempts.push({ mode: 'none', ok: Boolean(noH.ok), status: noH.status || 0, error: noH.error || null });
+  if (noH.ok) return Object.assign({ mode: 'none', attempts }, noH);
   if (hasHeaders) {
     const withH = await runChain(url, h, opts);
-    if (withH.ok) return Object.assign({ mode: 'headers' }, withH);
-    return Object.assign({ mode: 'headers' }, withH);
+    attempts.push({ mode: 'headers', ok: Boolean(withH.ok), status: withH.status || 0, error: withH.error || null });
+    if (withH.ok) return Object.assign({ mode: 'headers', attempts }, withH);
+    if (isTransientProbeFailure(withH)) {
+      const retryTimeout = Math.min(5000, Math.max(opts, Math.round(opts * 1.5)));
+      const retry = await runChain(url, h, retryTimeout);
+      attempts.push({ mode: 'headers-retry', timeoutMs: retryTimeout, ok: Boolean(retry.ok), status: retry.status || 0, error: retry.error || null });
+      return Object.assign({ mode: 'headers', attempts }, retry);
+    }
+    return Object.assign({ mode: 'headers', attempts }, withH);
   }
-  return Object.assign({ mode: 'none' }, noH);
+  if (isTransientProbeFailure(noH)) {
+    const retryTimeout = Math.min(5000, Math.max(opts, Math.round(opts * 1.5)));
+    const retry = await runChain(url, {}, retryTimeout);
+    attempts.push({ mode: 'none-retry', timeoutMs: retryTimeout, ok: Boolean(retry.ok), status: retry.status || 0, error: retry.error || null });
+    return Object.assign({ mode: 'none', attempts }, retry);
+  }
+  return Object.assign({ mode: 'none', attempts }, noH);
 }
 
 // Aplica el resultado del probe al stream: A = cadena completa sin cabeceras y codec compatible (H.264/AAC);
