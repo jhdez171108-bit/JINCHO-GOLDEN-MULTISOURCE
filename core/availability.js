@@ -85,25 +85,31 @@ async function checkOne(meta, opts) {
 
   const task = (async () => {
     try {
-      const result = await manager.search({
-        tmdbId,
-        type: isTv ? 'tv' : 'movie',
-        season: isTv ? 1 : null,
-        episode: isTv ? 1 : null,
-        enabled: enabled || undefined,
-        allowOther: true,
-        timeoutMs: PROVIDER_TIMEOUT_MS,
-        concurrency: 12,
-        useCache: true,
-        verify: false,
-        rokuOnly: false
-      });
-      const compatible = await filterRokuStreams(result.streams, {
-        concurrency: PROBE_CONCURRENCY,
-        timeoutMs: PROBE_TIMEOUT_MS,
-        firstOnly: true
-      });
-      const available = compatible.length > 0;
+      // En series se prueban hasta los tres primeros episodios de la primera
+      // temporada para no ocultar una serie solo porque el episodio 1 no esté publicado.
+      const episodes = isTv ? [1, 2, 3] : [null];
+      let available = false;
+      for (const episode of episodes) {
+        const result = await manager.search({
+          tmdbId,
+          type: isTv ? 'tv' : 'movie',
+          season: isTv ? 1 : null,
+          episode,
+          enabled: enabled || undefined,
+          allowOther: true,
+          timeoutMs: PROVIDER_TIMEOUT_MS,
+          concurrency: 16,
+          useCache: true,
+          verify: false,
+          rokuOnly: false
+        });
+        const compatible = await filterRokuStreams(result.streams, {
+          concurrency: PROBE_CONCURRENCY,
+          timeoutMs: PROBE_TIMEOUT_MS,
+          firstOnly: true
+        });
+        if (compatible.length) { available = true; break; }
+      }
       cache.set(key, available, available ? 45 * 60 * 1000 : 10 * 60 * 1000);
       return available;
     } catch (e) {
